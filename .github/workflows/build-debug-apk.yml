@@ -39,6 +39,10 @@ jobs:
 
     env:
       JAVA_VERSION: "21"
+      ANDROID_COMPILE_SDK_PKG: "platforms;android-37.0"
+      ANDROID_BUILD_TOOLS_PKG: "build-tools;37.0.0"
+      ANDROID_PLATFORM_TOOLS_PKG: "platform-tools"
+      ANDROID_CMDLINE_TOOLS_VERSION: "12266719"
       APK_OUTPUT_PATH: "app/build/outputs/apk/debug/app-debug.apk"
       STABLE_APK_NAME: "Tasheel-debug.apk"
       REPO_SLUG: "abderahmanemzozit-lang/Tasheel-app-public-edition"
@@ -53,18 +57,146 @@ jobs:
           distribution: "temurin"
           java-version: ${{ env.JAVA_VERSION }}
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses & install SDK 37
+      - name: Set up Android SDK & accept licenses (non-interactive)
         shell: bash
         run: |
           set -euo pipefail
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "build-tools;37.0.0" "platforms;android-37.0" > /dev/null \
-            || sdkmanager "platform-tools" "build-tools;36.0.0" "platforms;android-36" > /dev/null || true
-          echo "Installed SDK platforms:"
-          ls -la "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/platforms" 2>/dev/null || true
+
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          mkdir -p "${SDK_ROOT}" "${SDK_ROOT}/licenses"
+
+          echo "=== Android SDK Environment Diagnostics ==="
+          echo "JAVA_HOME=${JAVA_HOME:-<unset>}"
+          java -version
+          echo "ANDROID_HOME=${ANDROID_HOME:-<unset>}"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-<unset>}"
+          echo "Resolved SDK_ROOT=${SDK_ROOT}"
+          ls -ld "${SDK_ROOT}" "${SDK_ROOT}/licenses"
+          echo "Existing cmdline-tools:"
+          ls -la "${SDK_ROOT}/cmdline-tools" 2>/dev/null || echo "  (none)"
+
+          # Locate an existing sdkmanager, preferring cmdline-tools/latest; download only if absent.
+          SDKMANAGER=""
+          if [ -x "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          else
+            LATEST_FOUND=$(find "${SDK_ROOT}/cmdline-tools" -maxdepth 3 -path "*/bin/sdkmanager" -type f 2>/dev/null | sort -V | tail -n 1 || true)
+            if [ -n "${LATEST_FOUND}" ] && [ -x "${LATEST_FOUND}" ]; then
+              SDKMANAGER="${LATEST_FOUND}"
+            elif command -v sdkmanager >/dev/null 2>&1; then
+              SDKMANAGER="$(command -v sdkmanager)"
+            fi
+          fi
+
+          if [ -z "${SDKMANAGER}" ]; then
+            echo "No sdkmanager found; downloading Android command-line tools (${ANDROID_CMDLINE_TOOLS_VERSION})..."
+            TMP_ZIP="${RUNNER_TEMP}/commandlinetools.zip"
+            TMP_EXTRACT="${RUNNER_TEMP}/cmdline-tools-extract"
+            curl -fsSL --retry 3 --retry-delay 5 \
+              "https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_CMDLINE_TOOLS_VERSION}_latest.zip" \
+              -o "${TMP_ZIP}"
+            rm -rf "${TMP_EXTRACT}" "${SDK_ROOT}/cmdline-tools/latest"
+            mkdir -p "${TMP_EXTRACT}" "${SDK_ROOT}/cmdline-tools"
+            unzip -q "${TMP_ZIP}" -d "${TMP_EXTRACT}"
+            mv "${TMP_EXTRACT}/cmdline-tools" "${SDK_ROOT}/cmdline-tools/latest"
+            rm -rf "${TMP_ZIP}" "${TMP_EXTRACT}"
+            chmod +x "${SDK_ROOT}/cmdline-tools/latest/bin/"*
+            SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          fi
+
+          echo "Using sdkmanager: ${SDKMANAGER}"
+          echo "sdkmanager version: $("${SDKMANAGER}" --version)"
+
+          # Export SDK paths for all subsequent steps (Gradle, unit tests, lint).
+          {
+            echo "ANDROID_HOME=${SDK_ROOT}"
+            echo "ANDROID_SDK_ROOT=${SDK_ROOT}"
+          } >> "${GITHUB_ENV}"
+          {
+            echo "$(dirname "${SDKMANAGER}")"
+            echo "${SDK_ROOT}/platform-tools"
+          } >> "${GITHUB_PATH}"
+
+          echo "=== Licenses BEFORE acceptance ==="
+          ls -la "${SDK_ROOT}/licenses"
+
+          # Accept all Android SDK licenses non-interactively.
+          # Disable errexit/pipefail only around the pipe so SIGPIPE on `yes` (141) does not
+          # abort the step or mask sdkmanager's real exit status in PIPESTATUS[1].
+          echo "=== Accepting all Android SDK licenses ==="
+          LIC_LOG="${RUNNER_TEMP}/sdk-licenses.log"
+          set +e +o pipefail
+          yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses > "${LIC_LOG}" 2>&1
+          LIC_EXIT=${PIPESTATUS[1]}
+          set -e -o pipefail
+
+          tr '\r' '\n' < "${LIC_LOG}" | grep -Ev '^\[=' | tail -n 80 || true
+          echo "sdkmanager --licenses exit code: ${LIC_EXIT}"
+          if [ "${LIC_EXIT}" -ne 0 ]; then
+            echo "::error::Non-interactive sdkmanager --licenses failed with exit code ${LIC_EXIT}."
+            echo "=== Full license command output ==="
+            tr '\r' '\n' < "${LIC_LOG}" || true
+            ls -la "${SDK_ROOT}/licenses" || true
+            exit "${LIC_EXIT}"
+          fi
+
+          # Verify non-interactively (< /dev/null) that zero pending licenses remain before Gradle runs.
+          echo "=== Verifying accepted SDK licenses ==="
+          ls -la "${SDK_ROOT}/licenses"
+          VERIFY_LOG="${RUNNER_TEMP}/sdk-licenses-verify.log"
+          set +e
+          "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses < /dev/null > "${VERIFY_LOG}" 2>&1
+          VERIFY_RC=$?
+          set -e
+          tr '\r' '\n' < "${VERIFY_LOG}" | grep -Ev '^\[=' | tail -n 20 || true
+          if [ "${VERIFY_RC}" -ne 0 ] || ! grep -qi "all sdk package licenses accepted" "${VERIFY_LOG}"; then
+            echo "::error::Android SDK licenses are not fully accepted (exit=${VERIFY_RC})."
+            echo "=== Full license verification output ==="
+            tr '\r' '\n' < "${VERIFY_LOG}" || true
+            for f in "${SDK_ROOT}/licenses/"*; do
+              [ -f "${f}" ] && echo "License file $(basename "${f}"): $(tr -d '\n' < "${f}")"
+            done
+            exit 1
+          fi
+
+          # Install exact SDK components required by app/build.gradle.kts:
+          #   compileSdk { version = release(37) { minorApiLevel = 0 } } -> platforms;android-37.0
+          #   buildToolsVersion not explicitly set; AGP 9.1.1 default     -> build-tools;37.0.0
+          #   minSdk = 26 (Android 8.0+), targetSdk = 37
+          echo "=== Installing exact Android SDK packages ==="
+          echo "Packages: ${ANDROID_PLATFORM_TOOLS_PKG}, ${ANDROID_COMPILE_SDK_PKG}, ${ANDROID_BUILD_TOOLS_PKG}"
+          INSTALL_LOG="${RUNNER_TEMP}/sdk-install.log"
+          set +e
+          "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --install \
+            "${ANDROID_PLATFORM_TOOLS_PKG}" \
+            "${ANDROID_COMPILE_SDK_PKG}" \
+            "${ANDROID_BUILD_TOOLS_PKG}" < /dev/null > "${INSTALL_LOG}" 2>&1
+          INSTALL_RC=$?
+          set -e
+          tr '\r' '\n' < "${INSTALL_LOG}" | grep -Ev '^\[=' | tail -n 60 || true
+          if [ "${INSTALL_RC}" -ne 0 ]; then
+            echo "::error::Failed to install required Android SDK packages (exit=${INSTALL_RC})."
+            echo "=== Full SDK install output ==="
+            tr '\r' '\n' < "${INSTALL_LOG}" || true
+            echo "=== Available Android 36/37 platforms & build-tools ==="
+            "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --list < /dev/null 2>&1 \
+              | tr '\r' '\n' | grep -E "platforms;android-3[67]|build-tools;3[67]" || true
+            exit "${INSTALL_RC}"
+          fi
+
+          PLATFORM_DIR="${SDK_ROOT}/${ANDROID_COMPILE_SDK_PKG/;///}"
+          BUILD_TOOLS_DIR="${SDK_ROOT}/${ANDROID_BUILD_TOOLS_PKG/;///}"
+          PLATFORM_TOOLS_DIR="${SDK_ROOT}/${ANDROID_PLATFORM_TOOLS_PKG}"
+
+          echo "=== Verifying installed Android SDK components ==="
+          echo "Platforms:"
+          ls -la "${SDK_ROOT}/platforms"
+          echo "Build Tools:"
+          ls -la "${SDK_ROOT}/build-tools"
+          test -d "${PLATFORM_DIR}" || { echo "::error::Missing ${PLATFORM_DIR}"; exit 1; }
+          test -d "${BUILD_TOOLS_DIR}" || { echo "::error::Missing ${BUILD_TOOLS_DIR}"; exit 1; }
+          test -d "${PLATFORM_TOOLS_DIR}" || { echo "::error::Missing ${PLATFORM_TOOLS_DIR}"; exit 1; }
+          echo "Android SDK setup verified successfully."
 
       - name: Set up Gradle with caching
         uses: gradle/actions/setup-gradle@v4
