@@ -14,7 +14,7 @@ android {
 
   defaultConfig {
     applicationId = "com.aistudio.tasheel.qxmtrk"
-    minSdk = 24
+    minSdk = 26
     targetSdk = 37
     versionCode = 1
     versionName = "1.0"
@@ -67,6 +67,12 @@ android {
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
+  }
+  bundle {
+    language {
+      // Keep both English and Arabic inside AABs so the in-app language switcher always works.
+      enableSplit = false
+    }
   }
 }
 

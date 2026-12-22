@@ -1,0 +1,194 @@
+name: Build & Release Beta APK
+
+on:
+  push:
+    branches:
+      - beta
+    tags:
+      - "v*-beta*"
+      - "v*-rc*"
+      - "v*-alpha*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (default: latest-beta)"
+        required: false
+        default: "latest-beta"
+        type: string
+      run_unit_tests:
+        description: "Run local JVM & Robolectric unit tests before building Beta APK"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-beta-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-beta-apk:
+    name: Beta APK (Android 8.0+ / API 26+)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    env:
+      JAVA_VERSION: "21"
+      APK_OUTPUT_PATH: "app/build/outputs/apk/release/app-release.apk"
+      STABLE_APK_NAME: "Tasheel-beta.apk"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses & install SDK 37
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "build-tools;37.0.0" "platforms;android-37.0" > /dev/null \
+            || sdkmanager "platform-tools" "build-tools;36.0.0" "platforms;android-36" > /dev/null || true
+
+      - name: Set up Gradle with caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare signing keystores (upload secret or ephemeral CI key)
+        id: signing
+        shell: bash
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          SECRET_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+
+          # Always restore debug keystore for unit tests / config validation
+          if [ -f "debug.keystore.base64" ]; then
+            tr -d '\r\n\t ' < debug.keystore.base64 | base64 --decode > debug.keystore
+          fi
+
+          KS_PATH="${RUNNER_TEMP}/beta-upload-key.jks"
+          if [ -n "${RELEASE_KEYSTORE_BASE64}" ] && [ -n "${SECRET_STORE_PASSWORD}" ] && [ -n "${SECRET_KEY_PASSWORD}" ]; then
+            echo "Using repository RELEASE_KEYSTORE_BASE64 secret for Beta signing."
+            echo "${RELEASE_KEYSTORE_BASE64}" | tr -d '\r\n\t ' | base64 --decode > "${KS_PATH}"
+            echo "KEYSTORE_PATH=${KS_PATH}" >> "${GITHUB_ENV}"
+            echo "STORE_PASSWORD=${SECRET_STORE_PASSWORD}" >> "${GITHUB_ENV}"
+            echo "KEY_PASSWORD=${SECRET_KEY_PASSWORD}" >> "${GITHUB_ENV}"
+            echo "signing_mode=upload_secret" >> "${GITHUB_OUTPUT}"
+          else
+            echo "::warning::RELEASE_KEYSTORE_BASE64/STORE_PASSWORD/KEY_PASSWORD secrets not set; generating a temporary CI keystore (alias: upload) so Beta APK builds cleanly for direct sideloading."
+            CI_PW=$(openssl rand -hex 16)
+            echo "::add-mask::${CI_PW}"
+            keytool -genkeypair -noprompt \
+              -keystore "${KS_PATH}" \
+              -storepass "${CI_PW}" \
+              -alias upload \
+              -keypass "${CI_PW}" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Tasheel Beta CI,O=Tasheel,C=US"
+            echo "KEYSTORE_PATH=${KS_PATH}" >> "${GITHUB_ENV}"
+            echo "STORE_PASSWORD=${CI_PW}" >> "${GITHUB_ENV}"
+            echo "KEY_PASSWORD=${CI_PW}" >> "${GITHUB_ENV}"
+            echo "signing_mode=ephemeral_ci" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Run unit tests
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_unit_tests == true }}
+        run: ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon
+
+      - name: Build Beta APK (release build type)
+        run: ./gradlew :app:assembleRelease --stacktrace --no-daemon
+
+      - name: Prepare Beta release assets & checksum
+        id: apk_meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f "${APK_OUTPUT_PATH}" ]; then
+            echo "::error::Expected APK not found at ${APK_OUTPUT_PATH}"
+            find app/build/outputs/apk -type f 2>/dev/null || true
+            exit 1
+          fi
+
+          VERSION_NAME=$(grep -E 'versionName\s*=\s*"' app/build.gradle.kts | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "1.0")
+          VERSION_CODE=$(grep -E 'versionCode\s*=\s*' app/build.gradle.kts | head -n 1 | sed -E 's/.*=\s*([0-9]+).*/\1/' || echo "1")
+          SHORT_SHA="${GITHUB_SHA::7}"
+
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+            VERSIONED_NAME="Tasheel-${RELEASE_TAG}.apk"
+          else
+            RELEASE_TAG="${{ inputs.release_tag || 'latest-beta' }}"
+            VERSIONED_NAME="Tasheel-v${VERSION_NAME}-beta.b${GITHUB_RUN_NUMBER}-${SHORT_SHA}.apk"
+          fi
+
+          rm -rf dist && mkdir -p dist
+          cp "${APK_OUTPUT_PATH}" "dist/${STABLE_APK_NAME}"
+          cp "${APK_OUTPUT_PATH}" "dist/${VERSIONED_NAME}"
+          (cd dist && sha256sum "${STABLE_APK_NAME}" "${VERSIONED_NAME}" > "SHA256SUMS.txt")
+
+          APK_SIZE=$(du -h "dist/${STABLE_APK_NAME}" | cut -f1)
+          echo "version_name=${VERSION_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "version_code=${VERSION_CODE}" >> "${GITHUB_OUTPUT}"
+          echo "release_tag=${RELEASE_TAG}" >> "${GITHUB_OUTPUT}"
+          echo "stable_apk=${STABLE_APK_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "versioned_apk=${VERSIONED_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "apk_size=${APK_SIZE}" >> "${GITHUB_OUTPUT}"
+          echo "short_sha=${SHORT_SHA}" >> "${GITHUB_OUTPUT}"
+
+      - name: Upload Beta APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tasheel-beta-apk-${{ steps.apk_meta.outputs.short_sha }}
+          path: |
+            dist/${{ steps.apk_meta.outputs.stable_apk }}
+            dist/${{ steps.apk_meta.outputs.versioned_apk }}
+            dist/SHA256SUMS.txt
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish Beta APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.apk_meta.outputs.release_tag }}
+          name: Tasheel Beta (${{ steps.apk_meta.outputs.release_tag }} · build #${{ github.run_number }})
+          prerelease: true
+          make_latest: "false"
+          generate_release_notes: ${{ startsWith(github.ref, 'refs/tags/v') }}
+          body: |
+            ## Tasheel Android Beta APK
+
+            - **Channel:** Beta (Pre-release)
+            - **Android Support:** Android 8.0+ (API 26–37)
+            - **Version:** `v${{ steps.apk_meta.outputs.version_name }}` (code `${{ steps.apk_meta.outputs.version_code }}`)
+            - **Commit:** `${{ steps.apk_meta.outputs.short_sha }}`
+            - **Signing:** `${{ steps.signing.outputs.signing_mode }}`
+            - **Workflow Run:** [#${{ github.run_number }}](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+            - **File Size:** `${{ steps.apk_meta.outputs.apk_size }}`
+
+            ### Direct Download
+            - [Download `Tasheel-beta.apk`](https://github.com/${{ github.repository }}/releases/download/${{ steps.apk_meta.outputs.release_tag }}/Tasheel-beta.apk)
+            - [All Releases (Debug / Beta / Release)](https://github.com/${{ github.repository }}/releases)
+            - [All GitHub Actions Runs](https://github.com/${{ github.repository }}/actions)
+
+            > Built with `BuildConfig.DEBUG = false` (beta/release variant). If signing mode is `ephemeral_ci`, add `RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD` in repository Secrets for consistent in-place updates.
+          files: |
+            dist/${{ steps.apk_meta.outputs.stable_apk }}
+            dist/${{ steps.apk_meta.outputs.versioned_apk }}
+            dist/SHA256SUMS.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

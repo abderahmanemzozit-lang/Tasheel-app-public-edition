@@ -75,7 +75,7 @@ class TasheelReminderWorker(
         }
 
         val notification = NotificationCompat.Builder(applicationContext, channelId)
-            .setSmallIcon(R.drawable.ic_tasheel_logo)
+            .setSmallIcon(R.drawable.ic_notification_tasheel)
             .setContentTitle(title)
             .setContentText(message)
             .setPriority(
@@ -88,8 +88,20 @@ class TasheelReminderWorker(
             .setAutoCancel(true)
             .build()
 
-        runCatching {
-            NotificationManagerCompat.from(applicationContext).notify(notificationId, notification)
+        val canNotify = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ContextCompat.checkSelfPermission(
+                applicationContext,
+                Manifest.permission.POST_NOTIFICATIONS,
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            true
+        }
+        if (canNotify) {
+            try {
+                NotificationManagerCompat.from(applicationContext).notify(notificationId, notification)
+            } catch (_: SecurityException) {
+                // Permission revoked concurrently; ignore cleanly.
+            }
         }
         return Result.success()
     }

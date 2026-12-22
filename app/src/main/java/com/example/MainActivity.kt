@@ -28,6 +28,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -103,12 +104,15 @@ private class LocalizedActivityContextWrapper(
 }
 
 @Composable
-private fun rememberLocalizedContext(language: AppLanguage): Context {
+private fun rememberLocalizedContext(
+    language: AppLanguage,
+    baseConfig: Configuration,
+): Context {
     val base = LocalContext.current
-    return remember(base, language) {
+    return remember(base, language, baseConfig) {
         val locale = Locale.forLanguageTag(language.code)
         Locale.setDefault(locale)
-        val config = Configuration(base.resources.configuration)
+        val config = Configuration(baseConfig)
         config.setLocale(locale)
         config.setLayoutDirection(locale)
         val configContext = base.createConfigurationContext(config)
@@ -171,7 +175,8 @@ private fun TasheelAppRoot(
 
     val activeLanguage = localState.preferredLanguage
     val activeThemeMode = localState.themeMode
-    val localizedContext = rememberLocalizedContext(activeLanguage)
+    val currentConfig = LocalConfiguration.current
+    val localizedContext = rememberLocalizedContext(activeLanguage, currentConfig)
 
     val toggleLanguage: () -> Unit = {
         val next = if (activeLanguage == AppLanguage.ENGLISH) AppLanguage.ARABIC else AppLanguage.ENGLISH
