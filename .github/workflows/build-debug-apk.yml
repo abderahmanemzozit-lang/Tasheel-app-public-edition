@@ -1,0 +1,190 @@
+name: Build & Release Debug APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Publish APK to GitHub Releases (latest-debug)"
+        required: false
+        default: true
+        type: boolean
+      run_unit_tests:
+        description: "Run local JVM & Robolectric unit tests before building APK"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-debug-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug-apk:
+    name: Build Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      JAVA_VERSION: "21"
+      APK_OUTPUT_PATH: "app/build/outputs/apk/debug/app-debug.apk"
+      STABLE_APK_NAME: "Tasheel-debug.apk"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses & install required SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --update > /dev/null || true
+          # Install compileSdk 37 platform if available in the SDK channel (otherwise AGP auto-resolves)
+          sdkmanager "platform-tools" "platforms;android-36" > /dev/null || true
+          sdkmanager "platforms;android-37" > /dev/null || echo "Note: platforms;android-37 not found in default channel; Gradle will attempt automatic resolution if available."
+
+      - name: Set up Gradle with caching
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare debug signing keystore
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "debug.keystore.base64" ]; then
+            echo "Decoding debug.keystore.base64 -> debug.keystore"
+            tr -d '\r\n\t ' < debug.keystore.base64 | base64 --decode > debug.keystore
+          elif [ ! -f "debug.keystore" ]; then
+            echo "debug.keystore.base64 not found; generating a standard debug keystore"
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          ls -lh debug.keystore
+
+      - name: Check project config files
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          if [ ! -f "app/google-services.json" ]; then
+            echo "::warning::app/google-services.json is missing. Build will continue due to googleServices.missing.passthrough=true, but Firebase Auth/Firestore will be inactive."
+          fi
+
+      - name: Run unit tests (optional)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_unit_tests == true }}
+        run: ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon
+
+      - name: Build Debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
+
+      - name: Prepare APK release assets & checksum
+        id: apk_meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f "${APK_OUTPUT_PATH}" ]; then
+            echo "::error::Expected APK not found at ${APK_OUTPUT_PATH}"
+            find app/build/outputs/apk -type f 2>/dev/null || true
+            exit 1
+          fi
+
+          VERSION_NAME=$(grep -E 'versionName\s*=\s*"' app/build.gradle.kts | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "1.0")
+          VERSION_CODE=$(grep -E 'versionCode\s*=\s*' app/build.gradle.kts | head -n 1 | sed -E 's/.*=\s*([0-9]+).*/\1/' || echo "1")
+          SHORT_SHA="${GITHUB_SHA::7}"
+
+          mkdir -p dist
+          cp "${APK_OUTPUT_PATH}" "dist/${STABLE_APK_NAME}"
+
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+            VERSIONED_NAME="Tasheel-${RELEASE_TAG}-debug.apk"
+          else
+            RELEASE_TAG="latest-debug"
+            VERSIONED_NAME="Tasheel-v${VERSION_NAME}-b${GITHUB_RUN_NUMBER}-${SHORT_SHA}-debug.apk"
+          fi
+
+          cp "${APK_OUTPUT_PATH}" "dist/${VERSIONED_NAME}"
+          (cd dist && sha256sum "${STABLE_APK_NAME}" "${VERSIONED_NAME}" > "SHA256SUMS.txt")
+
+          APK_SIZE=$(du -h "dist/${STABLE_APK_NAME}" | cut -f1)
+          echo "version_name=${VERSION_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "version_code=${VERSION_CODE}" >> "${GITHUB_OUTPUT}"
+          echo "release_tag=${RELEASE_TAG}" >> "${GITHUB_OUTPUT}"
+          echo "stable_apk=${STABLE_APK_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "versioned_apk=${VERSIONED_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "apk_size=${APK_SIZE}" >> "${GITHUB_OUTPUT}"
+          echo "short_sha=${SHORT_SHA}" >> "${GITHUB_OUTPUT}"
+
+          ls -lh dist/
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tasheel-debug-apk-${{ steps.apk_meta.outputs.short_sha }}
+          path: |
+            dist/${{ steps.apk_meta.outputs.stable_apk }}
+            dist/${{ steps.apk_meta.outputs.versioned_apk }}
+            dist/SHA256SUMS.txt
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish Debug APK to GitHub Releases
+        if: >-
+          (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')))
+          || (github.event_name == 'workflow_dispatch' && inputs.create_release == true)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.apk_meta.outputs.release_tag }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && format('Tasheel {0} (Debug APK)', steps.apk_meta.outputs.release_tag) || format('Tasheel Latest Debug APK (v{0} build #{1})', steps.apk_meta.outputs.version_name, github.run_number) }}
+          prerelease: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+          make_latest: ${{ startsWith(github.ref, 'refs/tags/v') && 'true' || 'false' }}
+          generate_release_notes: ${{ startsWith(github.ref, 'refs/tags/v') }}
+          body: |
+            ## Tasheel Android Debug APK
+
+            - **Version:** `v${{ steps.apk_meta.outputs.version_name }}` (code `${{ steps.apk_meta.outputs.version_code }}`)
+            - **Commit:** `${{ steps.apk_meta.outputs.short_sha }}`
+            - **Workflow Run:** `#${{ github.run_number }}`
+            - **File Size:** `${{ steps.apk_meta.outputs.apk_size }}`
+
+            ### Direct Download
+            - Download **`${{ steps.apk_meta.outputs.stable_apk }}`** below for instant installation on Android.
+            - Permanent rolling download URL (for `latest-debug`):
+              `https://github.com/${{ github.repository }}/releases/download/latest-debug/${{ steps.apk_meta.outputs.stable_apk }}`
+
+            > Note: This is a **debug-signed** APK built automatically via GitHub Actions for testing and personal installation. Enable "Install unknown apps" on your Android device if prompted.
+          files: |
+            dist/${{ steps.apk_meta.outputs.stable_apk }}
+            dist/${{ steps.apk_meta.outputs.versioned_apk }}
+            dist/SHA256SUMS.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
