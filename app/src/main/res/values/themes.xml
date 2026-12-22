@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar" />
+
+    <style name="Theme.Tasheel.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/tasheel_alabaster</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_tasheel_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MyApplication</item>
+    </style>
+</resources>

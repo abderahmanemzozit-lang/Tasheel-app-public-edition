@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Minimal privacy-conscious Tasheel user profile stored strictly under the authenticated user's UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Permanent Firebase Auth UID matching document ID."
+        },
+        "username": {
+          "type": "string",
+          "description": "User display name (2 to 40 characters)."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Account email managed by Firebase Auth; owner-only PII."
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["google.com"],
+          "description": "Firebase authentication provider identifier."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether onboarding flow has been completed or skipped."
+        },
+        "discoverySource": {
+          "type": "string",
+          "enum": [
+            "google_search",
+            "social_media",
+            "youtube",
+            "friends_family",
+            "app_store",
+            "other",
+            "prefer_not_to_say"
+          ],
+          "description": "Optional discovery channel selected during onboarding."
+        },
+        "selectedInterests": {
+          "type": "array",
+          "description": "Optional list of up to 10 workspace focus areas."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "ar"],
+          "description": "Preferred interface language code (en or ar)."
+        },
+        "profileInitialized": {
+          "type": "boolean",
+          "description": "True once initial profile provisioning finished."
+        },
+        "welcomeShown": {
+          "type": "boolean",
+          "description": "Optional flag tracking whether post-registration welcome screen was shown."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; client writes FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; client writes FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "email",
+        "authProvider",
+        "onboardingCompleted",
+        "preferredLanguage",
+        "profileInitialized",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TasheelTask": {
+      "title": "TasheelTask",
+      "description": "A user-owned task item inside the user's private workspace.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Task title (1 to 120 characters)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is completed."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "description": "Task priority level."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; client writes FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; client writes FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["title", "completed", "priority", "createdAt", "updatedAt"]
+    },
+    "TasheelGoal": {
+      "title": "TasheelGoal",
+      "description": "A user-owned goal item inside the user's private workspace.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Goal title (1 to 120 characters)."
+        },
+        "progressPercent": {
+          "type": "integer",
+          "description": "Completion percentage from 0 to 100."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the goal is marked completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; client writes FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; client writes FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["title", "progressPercent", "completed", "createdAt", "updatedAt"]
+    },
+    "TasheelNote": {
+      "title": "TasheelNote",
+      "description": "A user-owned note document inside the user's private workspace.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Note title (1 to 120 characters)."
+        },
+        "body": {
+          "type": "string",
+          "description": "Note body content (0 to 2000 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; client writes FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; client writes FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["title", "body", "createdAt", "updatedAt"]
+    },
+    "PrivacyRequest": {
+      "title": "PrivacyRequest",
+      "description": "User-submitted data access, correction, or deletion audit request aligned with Morocco Law 09-08.",
+      "type": "object",
+      "properties": {
+        "requestType": {
+          "type": "string",
+          "enum": ["access", "correction", "deletion"],
+          "description": "Category of data subject request."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short user-provided explanation (1 to 500 characters)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "completed"],
+          "description": "Processing status of the request."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; client writes FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; client writes FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["requestType", "summary", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only minimal user profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TasheelTask" },
+      "description": "User-scoped tasks collection."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/TasheelGoal" },
+      "description": "User-scoped goals collection."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/TasheelNote" },
+      "description": "User-scoped notes collection."
+    },
+    "/users/{userId}/privacy_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/PrivacyRequest" },
+      "description": "User-scoped Law 09-08 data access, correction, and deletion requests."
+    }
+  }
+}

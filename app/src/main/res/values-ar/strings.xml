@@ -1,0 +1,504 @@
+<resources>
+    <string name="app_name">تسهيل</string>
+    <string name="brand_tagline">وضوح وهدوء لكل يوم</string>
+    <string name="action_switch_arabic">العربية</string>
+    <string name="action_switch_english">English</string>
+    <string name="cd_tasheel_logo">شعار تطبيق تسهيل</string>
+    <string name="cd_welcome_illustration">رسم توضيحي لمساحة عمل هادئة</string>
+    <string name="cd_ready_illustration">رسم توضيحي لجاهزية مساحة العمل</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_close">إغلاق</string>
+    <string name="cd_delete">حذف</string>
+    <string name="cd_add">إضافة</string>
+    <string name="cd_privacy">الخصوصية والشروط</string>
+    <string name="cd_settings">الإعدادات</string>
+    <string name="cd_sign_out">تسجيل الخروج</string>
+    <string name="cd_language">تغيير اللغة</string>
+    <string name="cd_offline_status">مؤشر عدم الاتصال</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">مرحباً بك في تسهيل</string>
+    <string name="welcome_description">مساحة عملك الشخصية للمهام والأهداف والملاحظات والتركيز والإنتاجية.</string>
+    <string name="welcome_pillar_tasks">المهام والأولويات</string>
+    <string name="welcome_pillar_goals">الأهداف والتقدم</string>
+    <string name="welcome_pillar_notes">الملاحظات والتركيز</string>
+    <string name="welcome_get_started">ابدأ الآن</string>
+    <string name="welcome_sign_in_cta">لديك حساب بالفعل؟ تسجيل الدخول</string>
+
+    <!-- Onboarding Common -->
+    <string name="onboarding_skip">تخطي</string>
+    <string name="onboarding_back">السابق</string>
+    <string name="onboarding_continue">متابعة</string>
+    <string name="onboarding_step_label">الخطوة %1$d من 3</string>
+    <string name="onboarding_optional_badge">اختياري</string>
+
+    <!-- Onboarding Step 1 -->
+    <string name="discovery_title">كيف تعرفت على تسهيل؟</string>
+    <string name="discovery_subtitle">اختياري — يساعدنا على فهم كيف يجدنا المستخدمون. لا نشارك هذه المعلومة مع المعلنين.</string>
+    <string name="source_google_search">بحث جوجل</string>
+    <string name="source_social_media">منصات التواصل الاجتماعي</string>
+    <string name="source_youtube">يوتيوب</string>
+    <string name="source_friends_family">الأصدقاء أو العائلة</string>
+    <string name="source_app_store">متجر التطبيقات</string>
+    <string name="source_other">أخرى</string>
+    <string name="source_prefer_not_to_say">أفضل عدم الإجابة</string>
+
+    <!-- Onboarding Step 2 -->
+    <string name="interests_title">ماذا تريد أن تحقق مع تسهيل؟</string>
+    <string name="interests_subtitle">اختر ما يناسبك. اختياري — نستخدمه فقط لتخصيص واجهتك الرئيسية.</string>
+    <string name="interest_tasks">إدارة المهام</string>
+    <string name="interest_goals">متابعة الأهداف</string>
+    <string name="interest_notes">الملاحظات والمستندات</string>
+    <string name="interest_focus">التركيز والإنتاجية</string>
+    <string name="interest_ai">المساعد الذكي</string>
+    <string name="interest_study">تنظيم الدراسة</string>
+    <string name="interest_work">تنظيم العمل</string>
+    <string name="interest_personal">التخطيط الشخصي</string>
+    <string name="interest_other">أخرى</string>
+    <string name="interest_prefer_not_to_say">أفضل عدم الإجابة</string>
+
+    <!-- Onboarding Step 3 -->
+    <string name="personalize_title">مساحة عملك مهيأة بهدوء</string>
+    <string name="personalize_subtitle">بناءً على اختياراتك، سنبرز الأقسام المناسبة لك دون إنشاء أي مهام أو أهداف أو إحصائيات وهمية.</string>
+    <string name="personalize_empty_hint">يمكنك تعديل هذه التفضيلات أو تخطيها في أي وقت.</string>
+    <string name="personalize_preview_tasks">ستظهر المهام في مقدمة صفحتك الرئيسية.</string>
+    <string name="personalize_preview_goals">سيتم إبراز متابعة الأهداف لبقاء إنجازاتك واضحة.</string>
+    <string name="personalize_preview_notes">ستبقى مساحة الملاحظات على بُعد نقرة واحدة.</string>
+    <string name="personalize_preview_focus">ستظهر نصيحة هادئة للتركيز عند فتح مساحة عملك.</string>
+    <string name="personalize_preview_default">مساحتك النظيفة للمهام والأهداف والملاحظات جاهزة للبدء.</string>
+    <string name="personalize_finish">المتابعة لتسجيل الدخول</string>
+
+    <!-- Authentication -->
+    <string name="auth_title">تسجيل الدخول إلى تسهيل</string>
+    <string name="auth_subtitle">زامن مساحة عملك الخاصة بأمان عبر أجهزتك باستخدام حساب جوجل.</string>
+    <string name="auth_google_button">المتابعة باستخدام جوجل</string>
+    <string name="auth_google_loading">جاري تسجيل الدخول…</string>
+    <string name="auth_privacy_notice">بالمتابعة فإنك توافق على الشروط وسياسة الخصوصية. نجمع فقط اسم العرض والبريد الإلكتروني من جوجل وتفضيلات الإعداد الاختيارية.</string>
+    <string name="auth_privacy_link">اقرأ سياسة الخصوصية</string>
+    <string name="auth_email_info_title">ملاحظة حول البريد وكلمة المرور</string>
+    <string name="auth_email_info_body">تم تفعيل الدخول بحساب جوجل في هذه البيئة. يتطلب التسجيل بالبريد الإلكتروني وكلمة المرور واستعادة كلمة المرور والتحقق من البريد تفعيل موفر Email/Password يدوياً في لوحة Firebase Console.</string>
+    <string name="auth_replay_onboarding">مراجعة خيارات الإعداد الأولي</string>
+    <string name="auth_offline_banner">لا يوجد اتصال بالإنترنت. يرجى الاتصال لإتمام تسجيل الدخول.</string>
+    <string name="auth_cancelled_message">تم إلغاء تسجيل الدخول عبر جوجل. يرجى اختيار حساب للمتابعة.</string>
+    <string name="auth_missing_config">إعدادات تسجيل الدخول بحساب جوجل غير مكتملة في هذه النسخة.</string>
+    <string name="auth_failed_generic">تعذر إتمام تسجيل الدخول. يرجى التحقق من الاتصال والمحاولة مجدداً.</string>
+
+    <!-- Post-Registration Welcome -->
+    <string name="ready_title">كل شيء جاهز!</string>
+    <string name="ready_subtitle">مساحة عملك جاهزة. ابدأ بتنظيم مهامك وأهدافك وملاحظاتك وجلسات تركيزك.</string>
+    <string name="ready_cta">افتح مساحة عملي</string>
+    <string name="ready_no_demo_note">لم تتم إضافة أي بيانات تجريبية. كل ما تراه هنا ملك لك.</string>
+
+    <!-- Home & Workspace -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_tasks">المهام</string>
+    <string name="nav_goals">الأهداف</string>
+    <string name="nav_notes">الملاحظات</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="home_greeting">مرحباً، %1$s</string>
+    <string name="home_subtitle">نظرة هادئة على بيانات مساحة عملك الحقيقية.</string>
+    <string name="home_offline_notice">وضع عدم الاتصال — ستُزامَن التغييرات تلقائياً عند عودة الاتصال.</string>
+    <string name="home_stat_tasks">المهام</string>
+    <string name="home_stat_goals">الأهداف</string>
+    <string name="home_stat_notes">الملاحظات</string>
+    <string name="home_focus_tip_title">نصيحة للتركيز</string>
+    <string name="home_focus_tip_body">اختر مهمة واحدة عالية الأولوية وركّز عليها بهدوء لمدة 25 دقيقة قبل تفقد الرسائل.</string>
+    <string name="home_empty_tasks_title">لا توجد مهام بعد</string>
+    <string name="home_empty_tasks_cta">أنشئ مهمتك الأولى</string>
+    <string name="home_empty_goals_title">لا توجد أهداف بعد</string>
+    <string name="home_empty_goals_cta">حدد هدفك الأول</string>
+    <string name="home_empty_notes_title">لا توجد ملاحظات بعد</string>
+    <string name="home_empty_notes_cta">اكتب ملاحظتك الأولى</string>
+
+    <!-- Tasks / Goals / Notes -->
+    <string name="task_add_title">مهمة جديدة</string>
+    <string name="task_input_hint">ما الذي يحتاج إلى انتباهك؟</string>
+    <string name="priority_low">منخفضة</string>
+    <string name="priority_medium">متوسطة</string>
+    <string name="priority_high">عالية</string>
+    <string name="goal_add_title">هدف جديد</string>
+    <string name="goal_input_hint">صف هدفاً ذا معنى</string>
+    <string name="goal_progress_label">مكتمل بنسبة %1$d%%</string>
+    <string name="note_add_title">ملاحظة جديدة</string>
+    <string name="note_title_hint">عنوان الملاحظة</string>
+    <string name="note_body_hint">اكتب أفكارك…</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="error_empty_title">يرجى إدخال عنوان أولاً.</string>
+    <string name="error_loading_data">تعذر تحميل بيانات مساحة عملك الآن.</string>
+    <string name="error_profile_init">تعذر إتمام تهيئة الملف الشخصي. يرجى إعادة المحاولة.</string>
+    <string name="error_permission_denied">تم رفض الصلاحية. يرجى تسجيل الدخول مجدداً.</string>
+
+    <!-- Settings & Privacy -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_account_section">الحساب</string>
+    <string name="settings_profile_provider">تم الدخول عبر حساب جوجل</string>
+    <string name="settings_language_label">لغة التطبيق</string>
+    <string name="settings_replay_onboarding">مراجعة تفضيلات الإعداد الأولي</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية والقانون 09-08</string>
+    <string name="settings_data_requests">طلبات الاطلاع وتصحيح البيانات</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_delete_account">حذف الحساب والبيانات</string>
+    <string name="settings_delete_dialog_title">هل تريد حذف حسابك نهائياً؟</string>
+    <string name="settings_delete_dialog_body">سيؤدي هذا إلى حذف ملفك الشخصي ومهامك وأهدافك وملاحظاتك وطلبات الخصوصية من Firestore ثم حذف سجل حسابك من Firebase بشكل دائم.</string>
+    <string name="settings_delete_confirm">حذف نهائي</string>
+    <string name="settings_delete_reauth_needed">لأسباب أمنية، يرجى تسجيل الخروج ثم إعادة الدخول بحساب جوجل والمحاولة مرة أخرى.</string>
+    <string name="settings_edit_name">تعديل اسم العرض</string>
+
+    <!-- Privacy Policy Screen -->
+    <string name="privacy_title">سياسة الخصوصية</string>
+    <string name="privacy_subtitle">صُممت مع مراعاة القانون المغربي رقم 09-08 ومبادئ تقليل البيانات للجنة الوطنية CNDP.</string>
+    <string name="privacy_required_title">البيانات المطلوبة للحساب</string>
+    <string name="privacy_required_body">• اسم العرض والبريد الإلكتروني المزوَّد من حساب جوجل عبر Firebase Authentication.\n• معرّف Firebase UID الدائم لعزل بيانات مساحة عملك.\n• اللغة المفضلة للتطبيق (العربية أو الإنجليزية).</string>
+    <string name="privacy_optional_title">بيانات الإعداد الاختيارية</string>
+    <string name="privacy_optional_body">• كيف تعرفت على التطبيق (اختياري وقابل للتخطي).\n• مجالات الاستخدام المختارة (اختيارية وقابلة للتخطي).\nلا نطلب رقم الهاتف أو تاريخ الميلاد أو الجنس أو العنوان أو الموقع الدقيق أو جهات الاتصال.</string>
+    <string name="privacy_services_title">الخدمات الخارجية ونقل البيانات</string>
+    <string name="privacy_services_body">• يتم تخزين ومزامنة بيانات حسابك عبر Firebase Authentication و Cloud Firestore.\n• قد تتم معالجة البيانات خارج المغرب؛ ويجب على مالك التطبيق استيفاء إجراءات وإشعارات CNDP اللازمة قبل الإطلاق الإنتاجي.\n• لا يتم إرسال أي بيانات خاصة بصمت إلى مزودي الذكاء الاصطناعي أو شبكات الإعلانات.</string>
+    <string name="privacy_retention_title">الاحتفاظ بالبيانات وحذفها</string>
+    <string name="privacy_retention_body">تُحفظ بياناتك فقط طالما ظل حسابك نشطاً. يمكنك تقديم طلب اطلاع أو تصحيح أو حذف حسابك وجميع بياناتك نهائياً من الإعدادات في أي وقت.</string>
+    <string name="privacy_legal_disclaimer">تنبيه: الضوابط التقنية وحدها لا تعني امتثالاً قانونياً تلقائياً. يجب على مالك التطبيق مراجعة الوثائق القانونية وإجراءات CNDP قبل النشر العام.</string>
+    <string name="privacy_request_title">تقديم طلب متعلق ببياناتك</string>
+    <string name="privacy_request_access">الاطلاع على البيانات</string>
+    <string name="privacy_request_correction">تصحيح البيانات</string>
+    <string name="privacy_request_deletion">تأكيد الحذف</string>
+    <string name="privacy_request_summary_hint">اشرح طلبك بإيجاز</string>
+    <string name="privacy_request_submit">إرسال الطلب</string>
+    <string name="privacy_request_sent">تم حفظ طلبك في سجل حسابك الخاص.</string>
+    <string name="privacy_request_history">الطلبات السابقة</string>
+
+    <!-- Guest Mode -->
+    <string name="welcome_explore_guest">استكشف كضيف</string>
+    <string name="auth_guest_button">المتابعة كضيف (محلي فقط)</string>
+    <string name="guest_profile_name">ضيف</string>
+    <string name="guest_profile_subtitle">مساحة محلية على الجهاز • بدون مزامنة سحابية</string>
+    <string name="guest_banner_message">وضع الضيف — تُحفظ مهامك وأهدافك وملاحظاتك على هذا الجهاز فقط.</string>
+    <string name="guest_banner_sign_in">تسجيل الدخول</string>
+    <string name="guest_settings_sign_in">سجّل الدخول بجوجل للمزامنة</string>
+    <string name="guest_settings_exit">الخروج من وضع الضيف</string>
+    <string name="guest_settings_clear_data">مسح بيانات الضيف المحلية</string>
+    <string name="guest_clear_dialog_title">مسح جميع بيانات الضيف المحلية؟</string>
+    <string name="guest_clear_dialog_body">سيؤدي هذا إلى حذف جميع المهام والأهداف والملاحظات المحفوظة محلياً في وضع الضيف على هذا الجهاز.</string>
+    <string name="guest_clear_confirm">مسح البيانات</string>
+    <string name="guest_cleared_message">تم مسح بيانات الضيف المحلية.</string>
+
+    <!-- Rebuilt Workspace Navigation & Modules -->
+    <string name="nav_today">اليوم</string>
+    <string name="nav_focus">التركيز</string>
+    <string name="nav_more">المزيد</string>
+    <string name="nav_ai">الذكي</string>
+    <string name="nav_inbox">الوارد</string>
+    <string name="nav_progress">التقدم</string>
+
+    <string name="cd_search">بحث</string>
+    <string name="cd_sync">مزامنة الآن</string>
+    <string name="cd_toggle_task">تبديل حالة المهمة</string>
+    <string name="cd_daily_priority">تعيين كأولوية يومية</string>
+    <string name="cd_toggle_subtask">تبديل المهمة الفرعية</string>
+    <string name="cd_toggle_milestone">تبديل المرحلة</string>
+    <string name="cd_toggle_checklist">تبديل عنصر القائمة</string>
+    <string name="cd_pin_note">تثبيت الملاحظة</string>
+
+    <!-- Today -->
+    <string name="today_greeting">مرحباً، %1$s</string>
+    <string name="today_progress_title">تقدم اليوم</string>
+    <string name="stat_focus_today">تركيز اليوم</string>
+    <string name="stat_overdue">متأخرة</string>
+    <string name="stat_goals_avg">متوسط الأهداف</string>
+    <string name="stat_completed_week">مهام/أسبوع</string>
+    <string name="stat_focus_week">تركيز/أسبوع</string>
+    <string name="today_priorities_title">أهم 3 أولويات</string>
+    <string name="today_priorities_empty">حدد حتى 3 مهام بنجمة كأولويات اليوم أو أنشئ خطة ذكية.</string>
+    <string name="today_overdue_title">متأخرة (%1$d)</string>
+    <string name="today_tasks_title">مهام اليوم</string>
+    <string name="today_upcoming_title">القادمة</string>
+    <string name="action_plan_day">خطط ليومك</string>
+    <string name="action_choose">اختر</string>
+    <string name="action_view_all">عرض الكل</string>
+
+    <!-- Tasks & Goals -->
+    <string name="action_add">إضافة</string>
+    <string name="action_add_task">إضافة مهمة</string>
+    <string name="action_add_goal">إضافة هدف</string>
+    <string name="action_add_note">إضافة ملاحظة</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_archive">أرشفة</string>
+    <string name="action_unarchive">استعادة</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_open">فتح</string>
+    <string name="action_send">إرسال</string>
+    <string name="action_start">بدء</string>
+    <string name="action_pause">إيقاف مؤقت</string>
+    <string name="action_resume">متابعة</string>
+    <string name="action_finish_save">إنهاء وحفظ</string>
+    <string name="search_tasks_hint">ابحث في المهام…</string>
+    <string name="search_notes_hint">ابحث في الملاحظات…</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_upcoming">القادمة</string>
+    <string name="filter_overdue">المتأخرة</string>
+    <string name="filter_completed">المكتملة</string>
+    <string name="filter_archived">المؤرشفة</string>
+    <string name="sort_label">ترتيب:</string>
+    <string name="sort_due">الموعد</string>
+    <string name="sort_priority">الأولوية</string>
+    <string name="sort_recent">الأحدث</string>
+    <string name="empty_tasks_title">لا توجد مهام مطابقة</string>
+    <string name="empty_tasks_cta">أنشئ مهمتك الأولى</string>
+    <string name="empty_goals_title">لا توجد أهداف بعد</string>
+    <string name="empty_notes_title">لا توجد ملاحظات بعد</string>
+    <string name="task_title_label">عنوان المهمة</string>
+    <string name="task_desc_label">الوصف</string>
+    <string name="category_label">التصنيف</string>
+    <string name="minutes_label">دقيقة</string>
+    <string name="due_date_label">تاريخ الاستحقاق</string>
+    <string name="recurrence_label">التكرار</string>
+    <string name="daily_priority_chip">أولوية يومية</string>
+    <string name="reminder_off">بدون تذكير</string>
+    <string name="link_goal_label">ربط بهدف</string>
+    <string name="none_label">بدون</string>
+    <string name="subtask_hint">مهمة فرعية جديدة…</string>
+    <string name="subtasks_multiline_hint">المهام الفرعية (واحدة في كل سطر)</string>
+    <string name="goal_short_term">قصير المدى</string>
+    <string name="goal_long_term">طويل المدى</string>
+    <string name="goal_title_label">عنوان الهدف</string>
+    <string name="milestones_multiline_hint">المراحل (واحدة في كل سطر)</string>
+    <string name="milestone_hint">مرحلة جديدة…</string>
+    <string name="goal_manual_progress_hint">تقدم يدوي (أضف مراحل أو مهام مرتبطة للحساب التلقائي)</string>
+    <string name="goal_auto_progress_hint">يُحسب تلقائياً من المراحل والمهام المرتبطة</string>
+
+    <!-- Focus -->
+    <string name="focus_settings">إعدادات المؤقت</string>
+    <string name="focus_mode_focus">تركيز</string>
+    <string name="focus_mode_short">استراحة قصيرة</string>
+    <string name="focus_mode_long">استراحة طويلة</string>
+    <string name="focus_elapsed_format">المنقضي %1$dد %2$dث</string>
+    <string name="focus_link_task">ربط بمهمة (اختياري)</string>
+    <string name="focus_total_minutes">إجمالي التركيز</string>
+    <string name="focus_completed_count">المكتملة</string>
+    <string name="focus_history_title">سجل الجلسات</string>
+    <string name="focus_history_empty">لا توجد جلسات مسجلة بعد. يتم حفظ الوقت الفعلي فقط.</string>
+    <string name="status_completed">مكتملة</string>
+    <string name="status_partial">جزئية</string>
+
+    <!-- Notes Block Editor -->
+    <string name="block_heading_hint">عنوان</string>
+    <string name="block_text_hint">اكتب فقرة…</string>
+    <string name="block_list_hint">عنصر قائمة</string>
+    <string name="block_checklist_hint">عنصر للمتابعة</string>
+    <string name="block_quote_hint">اقتباس…</string>
+    <string name="link_label_hint">اسم الرابط</string>
+    <string name="action_open_link">فتح الرابط</string>
+    <string name="action_pick_image">اختر صورة</string>
+    <string name="action_replace_image">تغيير الصورة</string>
+    <string name="action_attach_file">إرفاق ملف</string>
+    <string name="chart_title_label">عنوان الرسم البياني</string>
+    <string name="note_local_storage_notice">تُحفظ محلياً على الجهاز. الرفع السحابي يتطلب إعداد Firebase Storage يدوياً.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_reminders_name">تذكيرات تسهيل</string>
+    <string name="notif_channel_reminders_desc">تذكيرات المهام والأهداف المجدولة بواسطتك</string>
+    <string name="notif_channel_focus_name">مؤقت التركيز</string>
+    <string name="notif_channel_focus_desc">تنبيهات انتهاء جلسات التركيز</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_new_chat">محادثة جديدة</string>
+    <string name="ai_settings_title">إعدادات مزود الذكاء الاصطناعي</string>
+    <string name="ai_composer_hint">اسأل تسهيل أو اطلب إجراءً…</string>
+    <string name="ai_empty_title">مساعدك بمفتاح API الخاص بك</string>
+    <string name="ai_byok_privacy_notice">يُحفظ مفتاح API مشفراً في Android Keystore على هذا الجهاز فقط ولا يُرسل إلى Firestore أو السجلات.</string>
+    <string name="ai_configure_key">إعداد مفتاح API</string>
+    <string name="ai_thinking">جاري التفكير…</string>
+    <string name="ai_confirm_action_title">تأكيد إجراء المساعد</string>
+    <string name="ai_model_label">اسم النموذج</string>
+    <string name="ai_key_label">مفتاح API الخاص بالمزود</string>
+    <string name="ai_key_replace_label">استبدال المفتاح المحفوظ</string>
+    <string name="ai_delete_key">حذف المفتاح المحفوظ</string>
+
+    <!-- Progress, Weekly Review & Smart Plan -->
+    <string name="weekly_review_title">المراجعة الأسبوعية</string>
+    <string name="chart_weekly_tasks">المهام المكتملة (7 أيام)</string>
+    <string name="chart_weekly_focus">دقائق التركيز (7 أيام)</string>
+    <string name="chart_category_dist">توزيع المهام حسب التصنيف</string>
+    <string name="smart_plan_title">الخطة اليومية الذكية</string>
+    <string name="smart_plan_desc">أدخل وقتك المتاح الفعلي لترتيب المهام حسب الموعد والأولوية والمدة.</string>
+    <string name="available_minutes_label">الوقت المتاح (د)</string>
+    <string name="action_build_plan">إنشاء الخطة</string>
+    <string name="action_apply_priorities">اعتماد كأهم 3 أولويات</string>
+
+    <!-- Inbox & Global Search -->
+    <string name="inbox_capture_hint">تدوين سريع لفكرة أو رابط…</string>
+    <string name="inbox_empty">صندوق الوارد فارغ.</string>
+    <string name="action_to_task">تحويل لمهمة</string>
+    <string name="action_to_note">تحويل لملاحظة</string>
+    <string name="global_search_title">البحث في مساحة العمل</string>
+    <string name="global_search_hint">ابحث في المهام، الأهداف، الملاحظات، والكتل…</string>
+
+    <!-- Settings Hub & Plus -->
+    <string name="guest_mode_label">وضع الضيف المحلي</string>
+    <string name="storage_local_only">محفوظ محلياً على هذا الجهاز فقط</string>
+    <string name="plus_billing_honest_notice">فوترة Google Play غير مفعلة في هذه النسخة. تبقى ملاحظات Plus السابقة قابلة للقراءة دائماً.</string>
+    <string name="action_manage_plan">إدارة الخطة</string>
+    <string name="action_sync_now">المزامنة الآن</string>
+    <string name="action_export_backup">تصدير نسخة احتياطية JSON</string>
+    <string name="action_import_backup">استيراد نسخة احتياطية JSON</string>
+    <string name="privacy_policy_title">سياسة الخصوصية والقانون 09-08</string>
+    <string name="action_replay_onboarding">إعادة عرض الإعداد الأولي</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="action_exit_guest">الخروج من وضع الضيف</string>
+    <string name="action_clear_guest_data">مسح بيانات الضيف المحلية</string>
+    <string name="action_delete_account">حذف الحساب والبيانات</string>
+
+    <!-- Quiet Productivity UI Reconstruction -->
+    <string name="nav_profile">الملف الشخصي</string>
+    <string name="appearance_title">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="activity_grid_title">نشاط 12 أسبوعاً</string>
+    <string name="activity_less">أقل</string>
+    <string name="activity_more">أكثر</string>
+    <string name="recent_notes_title">أحدث الملاحظات</string>
+    <string name="active_goals_title">الأهداف النشطة</string>
+    <string name="about_tasheel">عن تسهيل</string>
+    <string name="about_version_label">الإصدار 1.0 · إنتاجية هادئة</string>
+    <string name="profile_title">الملف الشخصي</string>
+    <string name="profile_email_label">البريد الإلكتروني</string>
+    <string name="profile_provider_label">طريقة الدخول</string>
+    <string name="profile_provider_google">حساب جوجل</string>
+    <string name="profile_provider_guest">ضيف محلي (على الجهاز فقط)</string>
+    <string name="profile_plan_label">الاشتراك</string>
+    <string name="profile_preferences_section">التفضيلات</string>
+    <string name="profile_account_section">إجراءات الحساب</string>
+    <string name="settings_notifications_title">الإشعارات والتذكيرات</string>
+    <string name="settings_notifications_subtitle">تُدار محلياً عبر WorkManager</string>
+    <string name="settings_ai_providers_title">مزودو الذكاء الاصطناعي</string>
+    <string name="settings_ai_providers_subtitle">مفتاحك الخاص مشفر على الجهاز فقط</string>
+    <string name="settings_data_privacy_section">البيانات والخصوصية</string>
+    <string name="settings_backup_section">المزامنة والنسخ الاحتياطي</string>
+    <string name="more_goals_desc">المراحل والمهام المرتبطة</string>
+    <string name="more_progress_desc">شبكة النشاط، المراجعة والخطة الذكية</string>
+    <string name="more_ai_desc">مساعدك الشخصي بمفتاحك الخاص</string>
+    <string name="more_inbox_desc">التدوين السريع والتحويل</string>
+    <string name="more_search_desc">المهام والأهداف والملاحظات والكتل</string>
+    <string name="more_profile_desc">الهوية والاشتراك والحساب</string>
+    <string name="more_settings_desc">المظهر واللغة والنسخ والخصوصية</string>
+
+    <!-- Notes Upgrade & Plus -->
+    <string name="action_back">رجوع</string>
+    <string name="plus_downgrade_guarantee">إذا انتهت خطة Plus أو تم تخفيضها، ستبقى مستنداتك وجداولك ورسومك ومرفقاتك محفوظة وقابلة للقراءة دائماً.</string>
+    <string name="plus_manage_plan">إدارة الخطة</string>
+    <string name="plus_restore_purchases">استعادة</string>
+
+    <string name="notes_templates_title">القوالب</string>
+    <string name="notes_templates_subtitle">ابدأ بسرعة بقوالب مجانية أو قوالب Plus أو قوالبك الخاصة.</string>
+    <string name="notes_template_personal_badge">شخصي</string>
+    <string name="notes_save_as_template">حفظ كقالب</string>
+    <string name="notes_template_desc_hint">وصف مختصر</string>
+
+    <string name="notes_new_folder">مجلد جديد</string>
+    <string name="notes_folder_name_hint">اسم المجلد</string>
+    <string name="notes_move_to_folder">نقل إلى مجلد</string>
+    <string name="notes_no_folder">بدون مجلد</string>
+    <string name="notes_sort_modified">الترتيب: التعديل</string>
+    <string name="notes_sort_created">الترتيب: الإنشاء</string>
+    <string name="notes_quick_blank">فارغ</string>
+    <string name="notes_quick_template">قالب</string>
+    <string name="notes_quick_ai">بالذكاء</string>
+    <string name="notes_tab_all">الكل</string>
+    <string name="notes_tab_favorites">المفضلة</string>
+    <string name="notes_tab_folders">المجلدات</string>
+    <string name="notes_tab_archived">المؤرشفة</string>
+    <string name="notes_tab_trash">السلة</string>
+    <string name="notes_empty_trash">سلة المحذوفات فارغة.</string>
+    <string name="notes_empty_archived">لا توجد مستندات مؤرشفة.</string>
+    <string name="notes_empty_favorites">لا توجد مستندات مفضلة بعد.</string>
+    <string name="notes_no_search_matches">لا توجد مستندات مطابقة.</string>
+    <string name="notes_restore">استعادة</string>
+    <string name="notes_delete_forever">حذف نهائي</string>
+    <string name="notes_favorite">تفضيل</string>
+    <string name="notes_unfavorite">إزالة من المفضلة</string>
+    <string name="notes_pin">تثبيت</string>
+    <string name="notes_unpin">إلغاء التثبيت</string>
+    <string name="notes_archive">أرشفة</string>
+    <string name="notes_unarchive">إلغاء الأرشفة</string>
+    <string name="notes_move_to_trash">نقل إلى السلة</string>
+
+    <string name="notes_remove_image">إزالة الصورة</string>
+    <string name="notes_image_width">العرض</string>
+    <string name="notes_image_alt_hint">نص بديل (للوصول)</string>
+
+    <string name="notes_ai_panel_title">المساعد الذكي</string>
+    <string name="notes_ai_selection_label">التحديد</string>
+    <string name="notes_ai_empty_hint">اسأل عن هذا المستند أو اطلب تعديلات منظمة لمراجعتها قبل التطبيق.</string>
+    <string name="notes_ai_prompt_hint">اسأل أو صِف التعديلات…</string>
+    <string name="notes_ai_stale_warning">تغير المستند بعد إنشاء هذا المقترح. راجع التغييرات بعناية قبل التطبيق.</string>
+    <string name="notes_ai_accept_all">قبول الكل</string>
+    <string name="notes_ai_reject_all">رفض الكل</string>
+    <string name="notes_ai_apply_anyway">تطبيق على أي حال</string>
+    <string name="notes_ai_apply_changes">تطبيق (%1$d)</string>
+
+    <string name="notes_history_title">سجل الإصدارات</string>
+    <string name="notes_history_label_hint">عنوان اللقطة (اختياري)</string>
+    <string name="notes_history_save_snapshot">حفظ لقطة</string>
+    <string name="notes_history_empty">لا توجد لقطات محفوظة بعد.</string>
+    <string name="notes_history_compare">مقارنة</string>
+
+    <string name="notes_insights_title">إحصاءات المستند</string>
+    <string name="notes_insight_words">الكلمات</string>
+    <string name="notes_insight_chars">الأحرف</string>
+    <string name="notes_insight_read_time">وقت القراءة</string>
+    <string name="notes_insight_blocks">الكتل</string>
+    <string name="notes_insight_headings">العناوين</string>
+    <string name="notes_insight_checklists">القوائم</string>
+    <string name="notes_insight_tables">الجداول</string>
+    <string name="notes_insight_charts">الرسوم</string>
+    <string name="notes_insight_images">الصور</string>
+    <string name="notes_insight_structure">درجة التنظيم</string>
+
+    <string name="notes_pdf_export_title">تصدير PDF</string>
+    <string name="notes_pdf_generating">جاري إنشاء PDF…</string>
+    <string name="notes_pdf_preview">معاينة</string>
+    <string name="notes_pdf_paper">حجم الورق</string>
+    <string name="notes_pdf_orientation">الاتجاه</string>
+    <string name="notes_pdf_margins">الهوامش</string>
+    <string name="notes_pdf_page_numbers">أرقام الصفحات</string>
+    <string name="notes_pdf_header">نص الرأس</string>
+    <string name="notes_pdf_footer">نص التذييل</string>
+    <string name="notes_pdf_refresh">تحديث المعاينة</string>
+    <string name="notes_pdf_share">مشاركة PDF</string>
+
+    <!-- Redesign Navigation, Sidebar, Help & About -->
+    <string name="nav_help_support">المساعدة والدعم</string>
+    <string name="nav_about">عن تسهيل</string>
+    <string name="sidebar_section_workspace">مساحة العمل</string>
+    <string name="sidebar_section_account">الحساب والتطبيق</string>
+    <string name="sidebar_theme_shortcut">المظهر</string>
+    <string name="cd_open_menu">فتح قائمة التنقل</string>
+    <string name="cd_notifications">المزامنة والتحديثات</string>
+    <string name="stat_streak">السلسلة</string>
+    <string name="today_quick_add">مهمة جديدة</string>
+
+    <string name="help_title">المساعدة والدعم</string>
+    <string name="help_subtitle">إجابات واضحة لمساحة عملك</string>
+    <string name="help_faq_section">الأسئلة الشائعة</string>
+    <string name="help_faq_sync_q">كيف تعمل المزامنة والعمل دون اتصال؟</string>
+    <string name="help_faq_sync_a">تُحفظ كل مهمة وهدف وملاحظة وجلسة تركيز فوراً في قاعدة بيانات جهازك أولاً. وعند تسجيل الدخول بحساب جوجل وتوفر الاتصال، يزامن تسهيل التغييرات بهدوء مع Cloud Firestore. أما في وضع الضيف فتبقى البيانات محلية بالكامل.</string>
+    <string name="help_faq_notes_q">كيف يعمل محرر الملاحظات وتصدير PDF؟</string>
+    <string name="help_faq_notes_a">تدعم الملاحظات الكتل المنظمة والتنسيق النصي والتراجع/الإعادة والمجلدات والقوالب ولقطات الإصدارات المحلية. كما يمكنك تصدير المستندات مباشرة بصيغة PDF عبر محرك أندرويد الأصلي بدعم العربية والإنجليزية.</string>
+    <string name="help_faq_ai_q">هل مفتاح API الخاص بالذكاء الاصطناعي آمن؟</string>
+    <string name="help_faq_ai_a">نعم. يعتمد تسهيل على نموذج مفتاحك الخاص (BYOK). يُشفَّر المفتاح داخل Android Keystore على جهازك فقط ولا يُرفع إلى Firestore أو السجلات. كما تتطلب تعديلات الذكاء داخل الملاحظات مراجعتك قبل التطبيق.</string>
+    <string name="help_faq_plus_q">كيف تعمل خطة Plus حالياً؟</string>
+    <string name="help_faq_plus_a">فوترة Google Play غير مفعلة في هذه النسخة. يحتفظ المستخدمون المجانيون بكل أدوات الإنتاجية الأساسية، وتبقى مستندات Plus السابقة وجداولها ورسومها محفوظة وقابلة للقراءة دائماً.</string>
+
+    <string name="about_version_badge">الإصدار 1.0</string>
+    <string name="about_philosophy">وضوح. تحكم. تركيز. تقدم.</string>
+    <string name="about_architecture_title">مصنوع بعناية</string>
+    <string name="about_arch_native_title">تطبيق أندرويد أصلي</string>
+    <string name="about_arch_native_body">Kotlin و Jetpack Compose وتخطيطات متجاوبة ودعم كامل للعربية RTL والإنجليزية LTR.</string>
+    <string name="about_arch_storage_title">محلي أولاً مع مزامنة سحابية</string>
+    <string name="about_arch_storage_body">حفظ فوري عبر Room مع مزامنة اختيارية عبر Firebase Firestore.</string>
+    <string name="about_arch_ai_title">ذكاء اصطناعي مشفّر بمفتاحك</string>
+    <string name="about_arch_ai_body">تشفير المفاتيح محلياً عبر Android Keystore مع مراجعة واضحة قبل تعديل أي مستند.</string>
+</resources>

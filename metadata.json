@@ -1,0 +1,6 @@
+{
+  "name": "Tasheel",
+  "description": "Bilingual Arabic/English productivity workspace for tasks, goals, notes, and focus with onboarding, privacy controls, and Google Sign-In.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

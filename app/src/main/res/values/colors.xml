@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tasheel Premium Monochrome + Violet Accent Palette -->
+    <color name="tasheel_light_bg">#FFFFFFFF</color>
+    <color name="tasheel_dark_bg">#FF101014</color>
+    <color name="tasheel_violet">#FF6657D9</color>
+    <color name="tasheel_violet_dark">#FF8B80F2</color>
+    <!-- Legacy aliases kept for resource compatibility -->
+    <color name="tasheel_alabaster">#FFFFFFFF</color>
+    <color name="tasheel_pine_teal">#FF171717</color>
+    <color name="tasheel_pine_teal_dark">#FF101014</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

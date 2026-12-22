@@ -1,0 +1,504 @@
+<resources>
+    <string name="app_name">Tasheel</string>
+    <string name="brand_tagline">Clarity for every day</string>
+    <string name="action_switch_arabic">العربية</string>
+    <string name="action_switch_english">English</string>
+    <string name="cd_tasheel_logo">Tasheel brand logo</string>
+    <string name="cd_welcome_illustration">Calm workspace illustration</string>
+    <string name="cd_ready_illustration">Workspace ready illustration</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_add">Add</string>
+    <string name="cd_privacy">Privacy and legal</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_sign_out">Sign out</string>
+    <string name="cd_language">Switch language</string>
+    <string name="cd_offline_status">Offline indicator</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to Tasheel</string>
+    <string name="welcome_description">Your personal workspace for tasks, goals, notes, focus, and productivity.</string>
+    <string name="welcome_pillar_tasks">Tasks &amp; Priorities</string>
+    <string name="welcome_pillar_goals">Goals &amp; Progress</string>
+    <string name="welcome_pillar_notes">Notes &amp; Focus</string>
+    <string name="welcome_get_started">Get Started</string>
+    <string name="welcome_sign_in_cta">Already have an account? Sign In</string>
+
+    <!-- Onboarding Common -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_step_label">Step %1$d of 3</string>
+    <string name="onboarding_optional_badge">Optional</string>
+
+    <!-- Onboarding Step 1 -->
+    <string name="discovery_title">Where did you discover Tasheel?</string>
+    <string name="discovery_subtitle">Optional — helps us understand how people find Tasheel. We never share this with third-party advertisers.</string>
+    <string name="source_google_search">Google Search</string>
+    <string name="source_social_media">Social Media</string>
+    <string name="source_youtube">YouTube</string>
+    <string name="source_friends_family">Friends or Family</string>
+    <string name="source_app_store">App Store</string>
+    <string name="source_other">Other</string>
+    <string name="source_prefer_not_to_say">Prefer not to say</string>
+
+    <!-- Onboarding Step 2 -->
+    <string name="interests_title">What would you like to achieve with Tasheel?</string>
+    <string name="interests_subtitle">Select as many as you like. Optional — we only use this to tailor your Home screen.</string>
+    <string name="interest_tasks">Task Management</string>
+    <string name="interest_goals">Goal Tracking</string>
+    <string name="interest_notes">Notes and Documents</string>
+    <string name="interest_focus">Focus and Productivity</string>
+    <string name="interest_ai">AI Assistant</string>
+    <string name="interest_study">Study Organization</string>
+    <string name="interest_work">Work Organization</string>
+    <string name="interest_personal">Personal Planning</string>
+    <string name="interest_other">Other</string>
+    <string name="interest_prefer_not_to_say">Prefer not to say</string>
+
+    <!-- Onboarding Step 3 -->
+    <string name="personalize_title">Your workspace, tailored gently</string>
+    <string name="personalize_subtitle">Based on your choices, we will highlight the right empty modules without creating any fake tasks, goals, or statistics.</string>
+    <string name="personalize_empty_hint">You can change these preferences or skip anytime.</string>
+    <string name="personalize_preview_tasks">Tasks will be prioritized at the top of your Home view.</string>
+    <string name="personalize_preview_goals">Goal tracking will be highlighted to keep milestones visible.</string>
+    <string name="personalize_preview_notes">Notes workspace will stay one tap away for clear thinking.</string>
+    <string name="personalize_preview_focus">Focus mode tips will greet you when your workspace opens.</string>
+    <string name="personalize_preview_default">Your clean Tasks, Goals, and Notes workspace is ready to configure as you go.</string>
+    <string name="personalize_finish">Continue to Sign In</string>
+
+    <!-- Authentication -->
+    <string name="auth_title">Sign in to Tasheel</string>
+    <string name="auth_subtitle">Securely sync your private workspace across devices using your Google account.</string>
+    <string name="auth_google_button">Continue with Google</string>
+    <string name="auth_google_loading">Signing you in…</string>
+    <string name="auth_privacy_notice">By continuing, you agree to our Terms and Privacy Policy. We only collect your username, email from Google, and optional onboarding preferences.</string>
+    <string name="auth_privacy_link">Read Privacy Policy</string>
+    <string name="auth_email_info_title">Email &amp; Password Auth Notice</string>
+    <string name="auth_email_info_body">Google Sign-In is active and configured for this environment. Email/Password registration, password reset, and email verification require enabling the Email/Password provider in Firebase Console before use.</string>
+    <string name="auth_replay_onboarding">Review onboarding choices</string>
+    <string name="auth_offline_banner">You are offline. Connect to the internet to complete sign-in.</string>
+    <string name="auth_cancelled_message">Google Sign-In was cancelled. Please select an account to continue.</string>
+    <string name="auth_missing_config">Google Sign-In configuration is missing from this build.</string>
+    <string name="auth_failed_generic">We could not complete sign-in. Please check your connection and try again.</string>
+
+    <!-- Post-Registration Welcome -->
+    <string name="ready_title">You\'re all set!</string>
+    <string name="ready_subtitle">Your workspace is ready. Start organizing your tasks, goals, notes, and focus sessions.</string>
+    <string name="ready_cta">Open My Workspace</string>
+    <string name="ready_no_demo_note">No sample data was added. Everything you see here belongs to you.</string>
+
+    <!-- Home & Workspace -->
+    <string name="nav_home">Home</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_goals">Goals</string>
+    <string name="nav_notes">Notes</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="home_greeting">Welcome, %1$s</string>
+    <string name="home_subtitle">A calm overview of your real workspace data.</string>
+    <string name="home_offline_notice">Offline mode — changes will sync automatically when you reconnect.</string>
+    <string name="home_stat_tasks">Tasks</string>
+    <string name="home_stat_goals">Goals</string>
+    <string name="home_stat_notes">Notes</string>
+    <string name="home_focus_tip_title">Focus Mode Tip</string>
+    <string name="home_focus_tip_body">Pick one high-priority task and work on it calmly for 25 minutes before checking messages.</string>
+    <string name="home_empty_tasks_title">No tasks yet</string>
+    <string name="home_empty_tasks_cta">Create your first task</string>
+    <string name="home_empty_goals_title">No goals yet</string>
+    <string name="home_empty_goals_cta">Set your first goal</string>
+    <string name="home_empty_notes_title">No notes yet</string>
+    <string name="home_empty_notes_cta">Create your first note</string>
+
+    <!-- Tasks / Goals / Notes -->
+    <string name="task_add_title">New task</string>
+    <string name="task_input_hint">What needs your attention?</string>
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+    <string name="goal_add_title">New goal</string>
+    <string name="goal_input_hint">Describe a meaningful goal</string>
+    <string name="goal_progress_label">%1$d%% complete</string>
+    <string name="note_add_title">New note</string>
+    <string name="note_title_hint">Note title</string>
+    <string name="note_body_hint">Write your thoughts…</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="error_empty_title">Please enter a title first.</string>
+    <string name="error_loading_data">Could not load your workspace data right now.</string>
+    <string name="error_profile_init">Profile setup could not finish. Please retry.</string>
+    <string name="error_permission_denied">Permission denied. Please sign in again.</string>
+
+    <!-- Settings & Privacy -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_account_section">Account</string>
+    <string name="settings_profile_provider">Signed in with Google</string>
+    <string name="settings_language_label">App language</string>
+    <string name="settings_replay_onboarding">Revisit onboarding preferences</string>
+    <string name="settings_privacy_policy">Privacy Policy &amp; Law 09-08</string>
+    <string name="settings_data_requests">Data Access &amp; Correction Requests</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_delete_account">Delete Account &amp; Data</string>
+    <string name="settings_delete_dialog_title">Delete your account permanently?</string>
+    <string name="settings_delete_dialog_body">This will permanently remove your Tasheel profile, tasks, goals, notes, and privacy requests from Firestore, then delete your Firebase account record. This action cannot be undone.</string>
+    <string name="settings_delete_confirm">Delete permanently</string>
+    <string name="settings_delete_reauth_needed">For security, please sign out, sign back in with Google, and try deleting your account again.</string>
+    <string name="settings_edit_name">Edit display name</string>
+
+    <!-- Privacy Policy Screen -->
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_subtitle">Designed with Morocco\'s Law 09-08 and CNDP data minimization principles in mind.</string>
+    <string name="privacy_required_title">Required account data</string>
+    <string name="privacy_required_body">• Display name (username) and email address supplied by Google Sign-In via Firebase Authentication.\n• Permanent Firebase UID used strictly to isolate your workspace.\n• Preferred app language (Arabic or English).</string>
+    <string name="privacy_optional_title">Optional onboarding data</string>
+    <string name="privacy_optional_body">• Discovery source (optional, skippable).\n• Selected workspace focus areas (optional, skippable).\nWe never request phone numbers, date of birth, gender, home address, precise location, contacts, or unnecessary device identifiers.</string>
+    <string name="privacy_services_title">External services &amp; data transfers</string>
+    <string name="privacy_services_body">• Firebase Authentication &amp; Cloud Firestore (Google Cloud infrastructure) store and sync your account and workspace records.\n• Data may be processed outside Morocco. Before public production launch, the app owner must complete applicable CNDP notifications and cross-border transfer authorizations under Law 09-08.\n• No private user data is silently sent to AI providers, analytics SDKs, or ad networks.</string>
+    <string name="privacy_retention_title">Data retention &amp; deletion</string>
+    <string name="privacy_retention_body">Your data is retained only while your account remains active. You can submit an access/correction request or permanently delete your account and all Firestore records directly from Settings at any time.</string>
+    <string name="privacy_legal_disclaimer">Note: Technical safeguards alone do not guarantee legal compliance. The application owner should review and finalize official CNDP documentation and terms before production release.</string>
+    <string name="privacy_request_title">Submit a data request</string>
+    <string name="privacy_request_access">Data Access</string>
+    <string name="privacy_request_correction">Data Correction</string>
+    <string name="privacy_request_deletion">Deletion Audit</string>
+    <string name="privacy_request_summary_hint">Describe your request (optional details)</string>
+    <string name="privacy_request_submit">Submit Request</string>
+    <string name="privacy_request_sent">Your request was saved to your private account record.</string>
+    <string name="privacy_request_history">Submitted requests</string>
+
+    <!-- Guest Mode -->
+    <string name="welcome_explore_guest">Explore as Guest</string>
+    <string name="auth_guest_button">Continue as Guest (Local Only)</string>
+    <string name="guest_profile_name">Guest</string>
+    <string name="guest_profile_subtitle">Local device workspace • No cloud sync</string>
+    <string name="guest_banner_message">Guest mode — your tasks, goals, and notes are stored only on this device.</string>
+    <string name="guest_banner_sign_in">Sign In</string>
+    <string name="guest_settings_sign_in">Sign in with Google to sync</string>
+    <string name="guest_settings_exit">Exit Guest Mode</string>
+    <string name="guest_settings_clear_data">Clear local guest data</string>
+    <string name="guest_clear_dialog_title">Clear all local guest data?</string>
+    <string name="guest_clear_dialog_body">This removes all tasks, goals, and notes saved locally in Guest Mode on this device.</string>
+    <string name="guest_clear_confirm">Clear data</string>
+    <string name="guest_cleared_message">Local guest data cleared.</string>
+
+    <!-- Rebuilt Workspace Navigation & Modules -->
+    <string name="nav_today">Today</string>
+    <string name="nav_focus">Focus</string>
+    <string name="nav_more">More</string>
+    <string name="nav_ai">AI</string>
+    <string name="nav_inbox">Inbox</string>
+    <string name="nav_progress">Progress</string>
+
+    <string name="cd_search">Search</string>
+    <string name="cd_sync">Sync now</string>
+    <string name="cd_toggle_task">Toggle task completion</string>
+    <string name="cd_daily_priority">Toggle daily priority</string>
+    <string name="cd_toggle_subtask">Toggle subtask</string>
+    <string name="cd_toggle_milestone">Toggle milestone</string>
+    <string name="cd_toggle_checklist">Toggle checklist item</string>
+    <string name="cd_pin_note">Pin note</string>
+
+    <!-- Today -->
+    <string name="today_greeting">Hello, %1$s</string>
+    <string name="today_progress_title">Today\'s progress</string>
+    <string name="stat_focus_today">Focus today</string>
+    <string name="stat_overdue">Overdue</string>
+    <string name="stat_goals_avg">Goals avg</string>
+    <string name="stat_completed_week">Tasks/wk</string>
+    <string name="stat_focus_week">Focus/wk</string>
+    <string name="today_priorities_title">Top 3 priorities</string>
+    <string name="today_priorities_empty">Star up to 3 tasks as today\'s priorities or build a Smart Daily Plan.</string>
+    <string name="today_overdue_title">Overdue (%1$d)</string>
+    <string name="today_tasks_title">Today\'s tasks</string>
+    <string name="today_upcoming_title">Upcoming</string>
+    <string name="action_plan_day">Plan day</string>
+    <string name="action_choose">Choose</string>
+    <string name="action_view_all">View all</string>
+
+    <!-- Tasks & Goals -->
+    <string name="action_add">Add</string>
+    <string name="action_add_task">Add task</string>
+    <string name="action_add_goal">Add goal</string>
+    <string name="action_add_note">Add note</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_unarchive">Restore</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_close">Close</string>
+    <string name="action_open">Open</string>
+    <string name="action_send">Send</string>
+    <string name="action_start">Start</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_finish_save">Finish &amp; Save</string>
+    <string name="search_tasks_hint">Search tasks…</string>
+    <string name="search_notes_hint">Search notes…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_upcoming">Upcoming</string>
+    <string name="filter_overdue">Overdue</string>
+    <string name="filter_completed">Done</string>
+    <string name="filter_archived">Archived</string>
+    <string name="sort_label">Sort:</string>
+    <string name="sort_due">Due</string>
+    <string name="sort_priority">Priority</string>
+    <string name="sort_recent">Recent</string>
+    <string name="empty_tasks_title">No tasks match this view</string>
+    <string name="empty_tasks_cta">Create your first task</string>
+    <string name="empty_goals_title">No goals yet</string>
+    <string name="empty_notes_title">No notes yet</string>
+    <string name="task_title_label">Task title</string>
+    <string name="task_desc_label">Description</string>
+    <string name="category_label">Category</string>
+    <string name="minutes_label">Min</string>
+    <string name="due_date_label">Due date</string>
+    <string name="recurrence_label">Repeat</string>
+    <string name="daily_priority_chip">Daily priority</string>
+    <string name="reminder_off">Reminder off</string>
+    <string name="link_goal_label">Link to goal</string>
+    <string name="none_label">None</string>
+    <string name="subtask_hint">New subtask…</string>
+    <string name="subtasks_multiline_hint">Subtasks (one per line)</string>
+    <string name="goal_short_term">Short-term</string>
+    <string name="goal_long_term">Long-term</string>
+    <string name="goal_title_label">Goal title</string>
+    <string name="milestones_multiline_hint">Milestones (one per line)</string>
+    <string name="milestone_hint">New milestone…</string>
+    <string name="goal_manual_progress_hint">Manual progress (add milestones or link tasks for auto-calculation)</string>
+    <string name="goal_auto_progress_hint">Auto-calculated from milestones and linked tasks</string>
+
+    <!-- Focus -->
+    <string name="focus_settings">Timer settings</string>
+    <string name="focus_mode_focus">Focus</string>
+    <string name="focus_mode_short">Short Break</string>
+    <string name="focus_mode_long">Long Break</string>
+    <string name="focus_elapsed_format">Elapsed %1$dm %2$ds</string>
+    <string name="focus_link_task">Link task (optional)</string>
+    <string name="focus_total_minutes">Total focus</string>
+    <string name="focus_completed_count">Completed</string>
+    <string name="focus_history_title">Session history</string>
+    <string name="focus_history_empty">No recorded sessions yet. Only real elapsed time is saved.</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_partial">Partial</string>
+
+    <!-- Notes Block Editor -->
+    <string name="block_heading_hint">Heading</string>
+    <string name="block_text_hint">Write a paragraph…</string>
+    <string name="block_list_hint">List item</string>
+    <string name="block_checklist_hint">To-do item</string>
+    <string name="block_quote_hint">Quote…</string>
+    <string name="link_label_hint">Link label</string>
+    <string name="action_open_link">Open link</string>
+    <string name="action_pick_image">Pick image</string>
+    <string name="action_replace_image">Replace image</string>
+    <string name="action_attach_file">Attach file</string>
+    <string name="chart_title_label">Chart title</string>
+    <string name="note_local_storage_notice">Stored locally on device. Remote cloud upload requires manual Firebase Storage setup.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_reminders_name">Tasheel Reminders</string>
+    <string name="notif_channel_reminders_desc">Task and goal reminders scheduled by you</string>
+    <string name="notif_channel_focus_name">Focus Timer</string>
+    <string name="notif_channel_focus_desc">Focus session completion alerts</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_new_chat">New chat</string>
+    <string name="ai_settings_title">AI Provider Settings</string>
+    <string name="ai_composer_hint">Ask Tasheel or request an action…</string>
+    <string name="ai_empty_title">Your Bring-Your-Own-Key Assistant</string>
+    <string name="ai_byok_privacy_notice">Your API key stays encrypted in Android Keystore on this device only. Never synced to Firestore or logs.</string>
+    <string name="ai_configure_key">Configure API key</string>
+    <string name="ai_thinking">Thinking…</string>
+    <string name="ai_confirm_action_title">Confirm AI Action</string>
+    <string name="ai_model_label">Model ID</string>
+    <string name="ai_key_label">Provider API Key</string>
+    <string name="ai_key_replace_label">Replace stored API Key</string>
+    <string name="ai_delete_key">Remove saved key</string>
+
+    <!-- Progress, Weekly Review & Smart Plan -->
+    <string name="weekly_review_title">Weekly Review</string>
+    <string name="chart_weekly_tasks">Completed Tasks (7 days)</string>
+    <string name="chart_weekly_focus">Focus Minutes (7 days)</string>
+    <string name="chart_category_dist">Tasks by Category</string>
+    <string name="smart_plan_title">Smart Daily Plan</string>
+    <string name="smart_plan_desc">Enter your real available minutes to prioritize tasks by deadline, priority, and duration.</string>
+    <string name="available_minutes_label">Available min</string>
+    <string name="action_build_plan">Build Plan</string>
+    <string name="action_apply_priorities">Set as Top 3 Priorities</string>
+
+    <!-- Inbox & Global Search -->
+    <string name="inbox_capture_hint">Quick capture thought or link…</string>
+    <string name="inbox_empty">Your inbox is clear.</string>
+    <string name="action_to_task">To Task</string>
+    <string name="action_to_note">To Note</string>
+    <string name="global_search_title">Search Workspace</string>
+    <string name="global_search_hint">Search tasks, subtasks, goals, notes, blocks…</string>
+
+    <!-- Settings Hub & Plus -->
+    <string name="guest_mode_label">Local Guest Mode</string>
+    <string name="storage_local_only">Stored locally on this device only</string>
+    <string name="plus_billing_honest_notice">Google Play Billing is not active in this build. Free users keep full core productivity; existing Plus notes always stay readable.</string>
+    <string name="action_manage_plan">Manage Plan</string>
+    <string name="action_sync_now">Sync with Cloud now</string>
+    <string name="action_export_backup">Export JSON Backup</string>
+    <string name="action_import_backup">Import JSON Backup</string>
+    <string name="privacy_policy_title">Privacy Policy &amp; Law 09-08</string>
+    <string name="action_replay_onboarding">Replay Onboarding</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_exit_guest">Exit Guest Mode</string>
+    <string name="action_clear_guest_data">Clear Local Guest Data</string>
+    <string name="action_delete_account">Delete Account &amp; Data</string>
+
+    <!-- Quiet Productivity UI Reconstruction -->
+    <string name="nav_profile">Profile</string>
+    <string name="appearance_title">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="activity_grid_title">12-Week Activity</string>
+    <string name="activity_less">Less</string>
+    <string name="activity_more">More</string>
+    <string name="recent_notes_title">Recent Notes</string>
+    <string name="active_goals_title">Active Goals</string>
+    <string name="about_tasheel">About Tasheel</string>
+    <string name="about_version_label">Version 1.0 · Quiet Productivity</string>
+    <string name="profile_title">Profile</string>
+    <string name="profile_email_label">Email</string>
+    <string name="profile_provider_label">Sign-in provider</string>
+    <string name="profile_provider_google">Google Account</string>
+    <string name="profile_provider_guest">Local Guest (Device only)</string>
+    <string name="profile_plan_label">Subscription</string>
+    <string name="profile_preferences_section">Preferences</string>
+    <string name="profile_account_section">Account Actions</string>
+    <string name="settings_notifications_title">Notifications &amp; Reminders</string>
+    <string name="settings_notifications_subtitle">Managed via WorkManager local schedules</string>
+    <string name="settings_ai_providers_title">AI Providers</string>
+    <string name="settings_ai_providers_subtitle">Bring-your-own-key encrypted on device</string>
+    <string name="settings_data_privacy_section">Data &amp; Privacy</string>
+    <string name="settings_backup_section">Sync &amp; Backup</string>
+    <string name="more_goals_desc">Milestones &amp; linked tasks</string>
+    <string name="more_progress_desc">Activity grid, review &amp; smart plan</string>
+    <string name="more_ai_desc">Local BYOK assistant &amp; actions</string>
+    <string name="more_inbox_desc">Quick capture &amp; convert</string>
+    <string name="more_search_desc">Tasks, goals, notes &amp; blocks</string>
+    <string name="more_profile_desc">Identity, plan &amp; account</string>
+    <string name="more_settings_desc">Theme, language, backup &amp; privacy</string>
+
+    <!-- Notes Upgrade & Plus -->
+    <string name="action_back">Back</string>
+    <string name="plus_downgrade_guarantee">If your Plus plan expires or is downgraded, your existing documents, tables, charts, and attachments remain safely saved and readable.</string>
+    <string name="plus_manage_plan">Manage Plan</string>
+    <string name="plus_restore_purchases">Restore</string>
+
+    <string name="notes_templates_title">Templates</string>
+    <string name="notes_templates_subtitle">Start cleanly with free, Plus, or personal reusable templates.</string>
+    <string name="notes_template_personal_badge">Personal</string>
+    <string name="notes_save_as_template">Save as template</string>
+    <string name="notes_template_desc_hint">Short description</string>
+
+    <string name="notes_new_folder">New folder</string>
+    <string name="notes_folder_name_hint">Folder name</string>
+    <string name="notes_move_to_folder">Move to folder</string>
+    <string name="notes_no_folder">No folder</string>
+    <string name="notes_sort_modified">Sort: Modified</string>
+    <string name="notes_sort_created">Sort: Created</string>
+    <string name="notes_quick_blank">Blank</string>
+    <string name="notes_quick_template">Template</string>
+    <string name="notes_quick_ai">AI Doc</string>
+    <string name="notes_tab_all">All</string>
+    <string name="notes_tab_favorites">Favorites</string>
+    <string name="notes_tab_folders">Folders</string>
+    <string name="notes_tab_archived">Archived</string>
+    <string name="notes_tab_trash">Trash</string>
+    <string name="notes_empty_trash">Trash is empty.</string>
+    <string name="notes_empty_archived">No archived documents.</string>
+    <string name="notes_empty_favorites">No favorite documents yet.</string>
+    <string name="notes_no_search_matches">No matching documents.</string>
+    <string name="notes_restore">Restore</string>
+    <string name="notes_delete_forever">Delete forever</string>
+    <string name="notes_favorite">Favorite</string>
+    <string name="notes_unfavorite">Remove favorite</string>
+    <string name="notes_pin">Pin</string>
+    <string name="notes_unpin">Unpin</string>
+    <string name="notes_archive">Archive</string>
+    <string name="notes_unarchive">Unarchive</string>
+    <string name="notes_move_to_trash">Move to Trash</string>
+
+    <string name="notes_remove_image">Remove image</string>
+    <string name="notes_image_width">Width</string>
+    <string name="notes_image_alt_hint">Alt text (accessibility)</string>
+
+    <string name="notes_ai_panel_title">AI Assistant</string>
+    <string name="notes_ai_selection_label">Selection</string>
+    <string name="notes_ai_empty_hint">Ask about this document or request structured edits you can review before applying.</string>
+    <string name="notes_ai_prompt_hint">Ask or describe edits…</string>
+    <string name="notes_ai_stale_warning">Document changed after this proposal was generated. Review carefully before applying.</string>
+    <string name="notes_ai_accept_all">Accept all</string>
+    <string name="notes_ai_reject_all">Reject all</string>
+    <string name="notes_ai_apply_anyway">Apply anyway</string>
+    <string name="notes_ai_apply_changes">Apply (%1$d)</string>
+
+    <string name="notes_history_title">Version History</string>
+    <string name="notes_history_label_hint">Snapshot label (optional)</string>
+    <string name="notes_history_save_snapshot">Save snapshot</string>
+    <string name="notes_history_empty">No saved snapshots yet.</string>
+    <string name="notes_history_compare">Compare</string>
+
+    <string name="notes_insights_title">Document Insights</string>
+    <string name="notes_insight_words">Words</string>
+    <string name="notes_insight_chars">Characters</string>
+    <string name="notes_insight_read_time">Reading time</string>
+    <string name="notes_insight_blocks">Blocks</string>
+    <string name="notes_insight_headings">Headings</string>
+    <string name="notes_insight_checklists">Checklists</string>
+    <string name="notes_insight_tables">Tables</string>
+    <string name="notes_insight_charts">Charts</string>
+    <string name="notes_insight_images">Images</string>
+    <string name="notes_insight_structure">Structure score</string>
+
+    <string name="notes_pdf_export_title">Export PDF</string>
+    <string name="notes_pdf_generating">Generating PDF…</string>
+    <string name="notes_pdf_preview">Preview</string>
+    <string name="notes_pdf_paper">Paper size</string>
+    <string name="notes_pdf_orientation">Orientation</string>
+    <string name="notes_pdf_margins">Margins</string>
+    <string name="notes_pdf_page_numbers">Page numbers</string>
+    <string name="notes_pdf_header">Header text</string>
+    <string name="notes_pdf_footer">Footer text</string>
+    <string name="notes_pdf_refresh">Refresh preview</string>
+    <string name="notes_pdf_share">Share PDF</string>
+
+    <!-- Redesign Navigation, Sidebar, Help & About -->
+    <string name="nav_help_support">Help &amp; Support</string>
+    <string name="nav_about">About Tasheel</string>
+    <string name="sidebar_section_workspace">Workspace</string>
+    <string name="sidebar_section_account">Account &amp; App</string>
+    <string name="sidebar_theme_shortcut">Appearance</string>
+    <string name="cd_open_menu">Open navigation menu</string>
+    <string name="cd_notifications">Sync &amp; updates</string>
+    <string name="stat_streak">Streak</string>
+    <string name="today_quick_add">Add task</string>
+
+    <string name="help_title">Help &amp; Support</string>
+    <string name="help_subtitle">Clear answers for your workspace</string>
+    <string name="help_faq_section">Frequently asked</string>
+    <string name="help_faq_sync_q">How does offline-first sync work?</string>
+    <string name="help_faq_sync_a">Every task, goal, note, and focus session is saved immediately to your device database first. When signed in with Google and online, Tasheel quietly syncs changes with Cloud Firestore. In Guest Mode, everything stays strictly local.</string>
+    <string name="help_faq_notes_q">How do Notes editing and PDF export work?</string>
+    <string name="help_faq_notes_a">Notes support structured blocks, inline rich formatting, Undo/Redo, folders, templates, and local version snapshots. You can export formatted documents directly using Android\'s native PDF engine with Arabic and English support.</string>
+    <string name="help_faq_ai_q">Is my AI API key private?</string>
+    <string name="help_faq_ai_a">Yes. Tasheel uses a Bring-Your-Own-Key model. Your key is encrypted in Android Keystore on this device only and is never uploaded to Firestore or written to logs. AI edits inside Notes always ask for review before applying.</string>
+    <string name="help_faq_plus_q">How does the Plus plan work right now?</string>
+    <string name="help_faq_plus_a">Google Play Billing is not active in this build. Free users keep full core productivity, and any existing Plus documents, tables, charts, or attachments always remain safely saved and readable.</string>
+
+    <string name="about_version_badge">Version 1.0</string>
+    <string name="about_philosophy">Clarity. Control. Focus. Progress.</string>
+    <string name="about_architecture_title">Built with craftsmanship</string>
+    <string name="about_arch_native_title">Native Android</string>
+    <string name="about_arch_native_body">Kotlin, Jetpack Compose, adaptive layouts, and full EN LTR / AR RTL support.</string>
+    <string name="about_arch_storage_title">Local-first + Cloud Sync</string>
+    <string name="about_arch_storage_body">Instant Room persistence backed by optional Firebase Firestore sync.</string>
+    <string name="about_arch_ai_title">Encrypted BYOK AI</string>
+    <string name="about_arch_ai_body">Keys protected locally via Android Keystore with explicit user review for edits.</string>
+</resources>
