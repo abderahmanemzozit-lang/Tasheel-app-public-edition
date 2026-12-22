@@ -293,6 +293,18 @@ jobs:
           GRADLE_EXIT=${PIPESTATUS[0]}
           set -e
 
+          if [ "${GRADLE_EXIT}" -ne 0 ] && [ "${CLEAN_BUILD}" != "true" ]; then
+            echo "::warning::Initial :app:assembleDebug failed (exit=${GRADLE_EXIT}); automatically retrying once without build cache."
+            RETRY_LOG="${RUNNER_TEMP}/gradle-assembleDebug-retry.log"
+            RETRY_ARGS=("${GRADLE_ARGS[@]}" "--no-build-cache" "--rerun-tasks")
+            echo "=== Retrying ./gradlew ${RETRY_ARGS[*]} ==="
+            set +e
+            ./gradlew "${RETRY_ARGS[@]}" 2>&1 | tee "${RETRY_LOG}"
+            GRADLE_EXIT=${PIPESTATUS[0]}
+            set -e
+            BUILD_LOG="${RETRY_LOG}"
+          fi
+
           if [ "${GRADLE_EXIT}" -ne 0 ]; then
             echo "::error::Gradle :app:assembleDebug failed with exit code ${GRADLE_EXIT}."
             echo "=== Failing Tasks & Error Lines ==="
@@ -312,7 +324,7 @@ jobs:
         with:
           name: debug-build-failure-logs-${{ github.run_number }}
           path: |
-            ${{ runner.temp }}/gradle-assembleDebug.log
+            ${{ runner.temp }}/gradle-assembleDebug*.log
             hs_err_pid*.log
             app/build/reports/**
           retention-days: 14
