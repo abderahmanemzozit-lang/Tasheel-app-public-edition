@@ -230,7 +230,50 @@ jobs:
         run: ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
+        id: build_debug
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          BUILD_LOG="${RUNNER_TEMP}/gradle-assembleDebug.log"
+
+          echo "=== Pre-build Runner & Project Diagnostics ==="
+          nproc || true
+          free -h || true
+          df -h || true
+          ls -la debug.keystore debug.keystore.base64 app/google-services.json 2>&1 || true
+          ./gradlew --version --no-daemon
+
+          echo "=== Running :app:assembleDebug ==="
+          set +e
+          ./gradlew :app:assembleDebug --stacktrace --info --no-daemon --console=plain 2>&1 | tee "${BUILD_LOG}"
+          GRADLE_EXIT=${PIPESTATUS[0]}
+          set -e
+
+          if [ "${GRADLE_EXIT}" -ne 0 ]; then
+            echo "::error::Gradle :app:assembleDebug failed with exit code ${GRADLE_EXIT}."
+            echo "=== Failing Tasks & Error Lines ==="
+            grep -nE "FAILED$|^FAILURE:|^\* What went wrong:|^\* Try:|^e: |Exception|OutOfMemoryError|Duplicate class|Execution failed for task" "${BUILD_LOG}" | tail -n 120 || true
+            echo "=== Last 200 Lines of Gradle Log (Full Trailing Stack Trace) ==="
+            tail -n 200 "${BUILD_LOG}" || true
+            echo "=== Post-failure Memory / Disk / JVM Crash Logs ==="
+            free -h || true
+            df -h || true
+            find . "${HOME}/.gradle" -maxdepth 4 -name "hs_err_pid*.log" -o -name "daemon-*.out.log" 2>/dev/null | head -n 20 || true
+            exit "${GRADLE_EXIT}"
+          fi
+
+      - name: Upload full Gradle diagnostic log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-build-failure-logs-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/gradle-assembleDebug.log
+            hs_err_pid*.log
+            app/build/reports/**
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Prepare APK release assets & checksum
         id: apk_meta
