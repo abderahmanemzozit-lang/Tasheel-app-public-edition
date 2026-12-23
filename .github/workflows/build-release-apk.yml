@@ -2,9 +2,6 @@ name: Build & Release Production APK + AAB
 
 on:
   push:
-    branches:
-      - main
-      - master
     tags:
       - "v*"
       - "!v*-beta*"
@@ -21,16 +18,6 @@ on:
         description: "Run local JVM & Robolectric unit tests before building Release"
         required: false
         default: true
-        type: boolean
-      clean_build:
-        description: "Bypass Gradle build cache (--no-build-cache --rerun-tasks)"
-        required: false
-        default: false
-        type: boolean
-      verbose_logs:
-        description: "Enable verbose Gradle --info logging"
-        required: false
-        default: false
         type: boolean
 
 permissions:
@@ -255,98 +242,10 @@ jobs:
 
       - name: Run unit tests
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_unit_tests == true }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          ./gradlew :app:testDebugUnitTest \
-            --stacktrace \
-            --no-daemon \
-            --console=plain \
-            --no-configuration-cache \
-            --max-workers=2 \
-            "-Dorg.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"
+        run: ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon
 
       - name: Build Release APK & App Bundle (AAB)
-        id: build_release
-        shell: bash
-        env:
-          CLEAN_BUILD: ${{ github.event_name == 'workflow_dispatch' && inputs.clean_build == true }}
-          VERBOSE_LOGS: ${{ github.event_name == 'workflow_dispatch' && inputs.verbose_logs == true }}
-        run: |
-          set -euo pipefail
-
-          BUILD_LOG="${RUNNER_TEMP}/gradle-assembleRelease.log"
-
-          echo "=== Pre-build Runner & Project Diagnostics ==="
-          echo "clean_build=${CLEAN_BUILD} verbose_logs=${VERBOSE_LOGS}"
-          nproc || true
-          free -h || true
-          df -h || true
-          ./gradlew --version --no-daemon
-
-          GRADLE_ARGS=(
-            ":app:assembleRelease"
-            ":app:bundleRelease"
-            "--stacktrace"
-            "--no-daemon"
-            "--console=plain"
-            "--no-configuration-cache"
-            "--max-workers=2"
-            "-Dorg.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"
-          )
-
-          if [ "${CLEAN_BUILD}" = "true" ]; then
-            echo "Clean rebuild requested: bypassing Gradle build cache."
-            GRADLE_ARGS+=("--no-build-cache" "--rerun-tasks")
-          fi
-
-          if [ "${VERBOSE_LOGS}" = "true" ]; then
-            echo "Verbose logging requested: enabling --info."
-            GRADLE_ARGS+=("--info")
-          fi
-
-          echo "=== Running ./gradlew ${GRADLE_ARGS[*]} ==="
-          set +e
-          ./gradlew "${GRADLE_ARGS[@]}" 2>&1 | tee "${BUILD_LOG}"
-          GRADLE_EXIT=${PIPESTATUS[0]}
-          set -e
-
-          if [ "${GRADLE_EXIT}" -ne 0 ] && [ "${CLEAN_BUILD}" != "true" ]; then
-            echo "::warning::Initial Release build failed (exit=${GRADLE_EXIT}); automatically retrying once without build cache."
-            RETRY_LOG="${RUNNER_TEMP}/gradle-assembleRelease-retry.log"
-            RETRY_ARGS=("${GRADLE_ARGS[@]}" "--no-build-cache" "--rerun-tasks")
-            echo "=== Retrying ./gradlew ${RETRY_ARGS[*]} ==="
-            set +e
-            ./gradlew "${RETRY_ARGS[@]}" 2>&1 | tee "${RETRY_LOG}"
-            GRADLE_EXIT=${PIPESTATUS[0]}
-            set -e
-            BUILD_LOG="${RETRY_LOG}"
-          fi
-
-          if [ "${GRADLE_EXIT}" -ne 0 ]; then
-            echo "::error::Gradle Release build failed with exit code ${GRADLE_EXIT}."
-            echo "=== Failing Tasks & Error Lines ==="
-            grep -nE "FAILED$|^FAILURE:|^\* What went wrong:|^\* Try:|^e: |Exception|OutOfMemoryError|Duplicate class|Execution failed for task" "${BUILD_LOG}" | tail -n 120 || true
-            echo "=== Last 200 Lines of Gradle Log (Full Trailing Stack Trace) ==="
-            tail -n 200 "${BUILD_LOG}" || true
-            echo "=== Post-failure Memory / Disk / JVM Crash Logs ==="
-            free -h || true
-            df -h || true
-            find . "${HOME}/.gradle" -maxdepth 4 -name "hs_err_pid*.log" -o -name "daemon-*.out.log" 2>/dev/null | head -n 20 || true
-            exit "${GRADLE_EXIT}"
-          fi
-
-      - name: Upload full Gradle diagnostic log on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-build-failure-logs-${{ github.run_number }}
-          path: |
-            ${{ runner.temp }}/gradle-assembleRelease*.log
-            hs_err_pid*.log
-            app/build/reports/**
-          retention-days: 14
-          if-no-files-found: ignore
+        run: ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace --no-daemon
 
       - name: Prepare Release assets & checksums
         id: apk_meta
