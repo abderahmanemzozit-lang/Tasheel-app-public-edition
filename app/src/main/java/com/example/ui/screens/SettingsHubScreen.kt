@@ -163,7 +163,7 @@ fun SettingsHubScreen(
                     QuietSettingsRow(
                         icon = Icons.Rounded.Person,
                         title = displayName.ifBlank { stringResource(R.string.app_name) },
-                        subtitle = if (isGuestMode) stringResource(R.string.storage_local_only) else email.ifBlank { "Cloud sync · Pending: $pendingSyncCount" },
+                        subtitle = if (isGuestMode) stringResource(R.string.storage_local_only) else email.ifBlank { stringResource(R.string.settings_cloud_sync_pending_fmt, pendingSyncCount) },
                         onClick = onOpenProfile,
                         showDivider = false,
                     )
@@ -225,7 +225,7 @@ fun SettingsHubScreen(
                 QuietSurfaceBlock(padding = PaddingValues(0.dp)) {
                     QuietSettingsRow(
                         icon = Icons.Rounded.WorkspacePremium,
-                        title = if (entitlement.isPlusActive) "Tasheel Plus (Active)" else "Tasheel Free",
+                        title = if (entitlement.isPlusActive) stringResource(R.string.plan_plus_active) else stringResource(R.string.plan_free_active),
                         subtitle = stringResource(R.string.plus_billing_honest_notice),
                         onClick = { showPlusDialog = true },
                         showDivider = false,
@@ -244,7 +244,7 @@ fun SettingsHubScreen(
                             QuietSettingsRow(
                                 icon = Icons.Rounded.Sync,
                                 title = stringResource(R.string.action_sync_now),
-                                subtitle = "Pending: $pendingSyncCount",
+                                subtitle = stringResource(R.string.settings_pending_fmt, pendingSyncCount),
                                 onClick = onSyncNow,
                             )
                         }
@@ -319,12 +319,13 @@ fun SettingsHubScreen(
     if (showPlusDialog) {
         AlertDialog(
             containerColor = palette.surface,
+            shape = RoundedCornerShape(TasheelRadius.panel),
             onDismissRequest = { showPlusDialog = false },
-            title = { Text("Tasheel Free vs Plus", color = palette.textPrimary) },
+            title = { Text(stringResource(R.string.plus_compare_title), color = palette.textPrimary) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Free: Tasks, Subtasks, Goals, Focus Timer, Text/Heading/List/Checklist/Quote/Divider/Link/Image Notes, Quick Inbox, Search, Backup Export/Import.", color = palette.textPrimary)
-                    Text("Plus: Editable Table Blocks, Live/Custom Chart Blocks, File Attachments.", color = palette.textPrimary)
+                    Text(stringResource(R.string.plus_free_summary), color = palette.textPrimary)
+                    Text(stringResource(R.string.plus_paid_summary), color = palette.textPrimary)
                     Text(stringResource(R.string.plus_billing_honest_notice), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                     if (BuildConfig.DEBUG) {
                         OutlinedTextField(
@@ -344,7 +345,7 @@ fun SettingsHubScreen(
                                 },
                                 colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
                                 shape = RoundedCornerShape(TasheelRadius.compact),
-                            ) { Text("Apply") }
+                            ) { Text(stringResource(R.string.action_apply_priorities)) }
                             if (entitlement.isPlusActive) {
                                 OutlinedButton(
                                     onClick = {
@@ -352,7 +353,7 @@ fun SettingsHubScreen(
                                         showPlusDialog = false
                                     },
                                     shape = RoundedCornerShape(TasheelRadius.compact),
-                                ) { Text("Reset Free") }
+                                ) { Text(stringResource(R.string.plan_free_active)) }
                             }
                         }
                     }
@@ -365,11 +366,12 @@ fun SettingsHubScreen(
     if (showAboutDialog) {
         AlertDialog(
             containerColor = palette.surface,
+            shape = RoundedCornerShape(TasheelRadius.panel),
             onDismissRequest = { showAboutDialog = false },
             title = { Text(stringResource(R.string.about_tasheel), color = palette.textPrimary) },
             text = {
                 Text(
-                    "Tasheel — Clarity. Control. Focus. Progress.\n\nVersion 1.0\nOffline-first native Android workspace built with Kotlin, Jetpack Compose, Room, and Firebase Firestore.",
+                    text = stringResource(R.string.settings_about_dialog_body),
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary,
                 )
@@ -381,9 +383,10 @@ fun SettingsHubScreen(
     if (showDeleteConfirm) {
         AlertDialog(
             containerColor = palette.surface,
+            shape = RoundedCornerShape(TasheelRadius.panel),
             onDismissRequest = { showDeleteConfirm = false },
             title = { Text(if (isGuestMode) stringResource(R.string.action_clear_guest_data) else stringResource(R.string.action_delete_account), color = palette.textPrimary) },
-            text = { Text(if (isGuestMode) "This removes all local guest tasks, goals, notes, and focus history on this device." else "This permanently deletes your Tasheel account and synced data.", color = palette.textSecondary) },
+            text = { Text(if (isGuestMode) stringResource(R.string.guest_clear_dialog_body) else stringResource(R.string.settings_delete_dialog_body), color = palette.textSecondary) },
             confirmButton = {
                 Button(
                     onClick = {

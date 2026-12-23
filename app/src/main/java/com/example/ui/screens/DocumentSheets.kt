@@ -84,9 +84,10 @@ fun DocumentHistorySheet(
                     singleLine = true,
                     modifier = Modifier.weight(1f),
                 )
+                val defaultSnapshot = stringResource(R.string.notes_snapshot_default)
                 Button(
                     onClick = {
-                        onCreateSnapshot(snapshotLabel.ifBlank { "Snapshot" })
+                        onCreateSnapshot(snapshotLabel.ifBlank { defaultSnapshot })
                         snapshotLabel = ""
                     },
                     shape = RoundedCornerShape(TasheelRadius.compact),
@@ -104,13 +105,18 @@ fun DocumentHistorySheet(
                     oldBlocks.sumOf { it.content.split(Regex("""\s+""")).count(String::isNotBlank) }
                 }
                 Text(
-                    text = "${target.label.ifBlank { target.title }} · $oldWords words vs $currentWordCount words now",
+                    text = stringResource(
+                        R.string.notes_history_compare_fmt,
+                        target.label.ifBlank { target.title },
+                        oldWords,
+                        currentWordCount,
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
                     color = palette.textPrimary,
                 )
                 Text(
-                    text = oldBlocks.joinToString("\n") { it.content }.take(360).ifBlank { "(Empty snapshot)" },
+                    text = oldBlocks.joinToString("\n") { it.content }.take(360).ifBlank { stringResource(R.string.notes_history_empty_snapshot) },
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary,
                 )
@@ -142,7 +148,9 @@ fun DocumentHistorySheet(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = v.label.ifBlank { if (v.isSnapshot) "Snapshot" else "Checkpoint" },
+                                        text = v.label.ifBlank {
+                                            if (v.isSnapshot) stringResource(R.string.notes_snapshot_default) else stringResource(R.string.notes_checkpoint_default)
+                                        },
                                         style = MaterialTheme.typography.titleSmall,
                                         color = palette.textPrimary,
                                     )
@@ -179,7 +187,7 @@ fun DocumentInsightsDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 InsightStatRow(stringResource(R.string.notes_insight_words), "${insights.wordCount}")
                 InsightStatRow(stringResource(R.string.notes_insight_chars), "${insights.charCount}")
-                InsightStatRow(stringResource(R.string.notes_insight_read_time), "${insights.readingTimeMinutes} min")
+                InsightStatRow(stringResource(R.string.notes_insight_read_time), stringResource(R.string.notes_read_time_fmt, insights.readingTimeMinutes))
                 InsightStatRow(stringResource(R.string.notes_insight_blocks), "${insights.blockCount}")
                 InsightStatRow(stringResource(R.string.notes_insight_headings), "${insights.headingCount}")
                 if (insights.checklistTotal > 0) {
@@ -216,12 +224,14 @@ fun SaveAsTemplateDialog(
     onDismiss: () -> Unit,
 ) {
     val palette = TasheelThemeTokens.palette
-    var tplTitle by remember { mutableStateOf(initialTitle.ifBlank { "My Template" }) }
+    val defaultTemplateTitle = stringResource(R.string.notes_template_default)
+    var tplTitle by remember { mutableStateOf(initialTitle.ifBlank { defaultTemplateTitle }) }
     var tplDesc by remember { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = palette.surface,
+        shape = RoundedCornerShape(TasheelRadius.panel),
         title = { Text(stringResource(R.string.notes_save_as_template), color = palette.textPrimary) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -243,7 +253,7 @@ fun SaveAsTemplateDialog(
         },
         confirmButton = {
             Button(
-                onClick = { onConfirm(tplTitle.ifBlank { "My Template" }, tplDesc); onDismiss() },
+                onClick = { onConfirm(tplTitle.ifBlank { defaultTemplateTitle }, tplDesc); onDismiss() },
                 shape = RoundedCornerShape(TasheelRadius.compact),
                 colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
             ) { Text(stringResource(R.string.action_save)) }

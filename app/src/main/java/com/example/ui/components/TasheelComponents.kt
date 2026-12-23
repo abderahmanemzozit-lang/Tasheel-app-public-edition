@@ -55,6 +55,7 @@ fun TasheelBrandHeader(
     onToggleLanguage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val palette = com.example.ui.theme.TasheelThemeTokens.palette
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -63,32 +64,32 @@ fun TasheelBrandHeader(
         Row(verticalAlignment = Alignment.CenterVertically) {
             TasheelLogoMark(
                 size = 38.dp,
-                variant = if (com.example.ui.theme.TasheelThemeTokens.palette.isDark) LogoVariant.LIGHT_BADGE else LogoVariant.DARK_BADGE,
+                variant = if (palette.isDark) LogoVariant.LIGHT_BADGE else LogoVariant.DARK_BADGE,
                 modifier = Modifier.semantics { contentDescription = "Tasheel brand logo" },
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = palette.textPrimary,
                 fontWeight = FontWeight.Bold,
             )
         }
         Surface(
             onClick = onToggleLanguage,
-            shape = RoundedCornerShape(50),
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            shape = RoundedCornerShape(com.example.ui.theme.TasheelRadius.pill),
+            color = palette.glassFill,
+            border = BorderStroke(1.dp, palette.border),
             modifier = Modifier.testTag("language_toggle_button"),
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Language,
                     contentDescription = stringResource(R.string.cd_language),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = palette.violetStrong,
                     modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(6.dp))
@@ -99,7 +100,7 @@ fun TasheelBrandHeader(
                         stringResource(R.string.action_switch_english)
                     },
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = palette.textPrimary,
                 )
             }
         }
@@ -114,6 +115,7 @@ fun OnboardingProgressHeader(
     onSkip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val palette = com.example.ui.theme.TasheelThemeTokens.palette
     val progress by animateFloatAsState(
         targetValue = (step.toFloat() / totalSteps.toFloat()).coerceIn(0f, 1f),
         animationSpec = spring(stiffness = 380f),
@@ -133,13 +135,13 @@ fun OnboardingProgressHeader(
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(R.string.cd_back),
-                    tint = MaterialTheme.colorScheme.onBackground,
+                    tint = palette.textPrimary,
                 )
             }
             Text(
                 text = stringResource(R.string.onboarding_step_label, step),
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = palette.textSecondary,
             )
             TextButton(
                 onClick = onSkip,
@@ -148,7 +150,7 @@ fun OnboardingProgressHeader(
                 Text(
                     text = stringResource(R.string.onboarding_skip),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = palette.violetStrong,
                 )
             }
         }
@@ -159,8 +161,8 @@ fun OnboardingProgressHeader(
                 .fillMaxWidth()
                 .height(6.dp)
                 .clip(RoundedCornerShape(3.dp)),
-            color = MaterialTheme.colorScheme.primary,
-            trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            color = palette.violet,
+            trackColor = palette.surfaceTertiary,
         )
     }
 }
@@ -234,10 +236,12 @@ fun OfflineBanner(
     message: String,
     modifier: Modifier = Modifier,
 ) {
+    val palette = com.example.ui.theme.TasheelThemeTokens.palette
     Surface(
         modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        shape = RoundedCornerShape(14.dp),
+        color = palette.surfaceSecondary,
+        border = BorderStroke(1.dp, palette.border),
+        shape = RoundedCornerShape(com.example.ui.theme.TasheelRadius.control),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -246,14 +250,14 @@ fun OfflineBanner(
             Icon(
                 imageVector = Icons.Rounded.WifiOff,
                 contentDescription = stringResource(R.string.cd_offline_status),
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                tint = palette.textSecondary,
                 modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(10.dp))
             Text(
                 text = message,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = palette.textPrimary,
             )
         }
     }

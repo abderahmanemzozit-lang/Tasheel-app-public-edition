@@ -155,7 +155,11 @@ fun PdfExportSheet(
                 Text(errorMsg.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             } else if (previewPages.isNotEmpty()) {
                 Text(
-                    text = "${stringResource(R.string.notes_pdf_preview)} · $pageCount ${if (pageCount == 1) "page" else "pages"}",
+                    text = if (pageCount == 1) {
+                        stringResource(R.string.notes_pdf_pages_one, stringResource(R.string.notes_pdf_preview))
+                    } else {
+                        stringResource(R.string.notes_pdf_pages_many, stringResource(R.string.notes_pdf_preview), pageCount)
+                    },
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textSecondary,
                 )
@@ -210,7 +214,7 @@ fun PdfExportSheet(
             Column {
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text(stringResource(R.string.notes_pdf_margins), style = MaterialTheme.typography.labelMedium, color = palette.textPrimary)
-                    Text("${options.marginPt} pt", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
+                    Text(stringResource(R.string.notes_pdf_margin_pt_fmt, options.marginPt), style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                 }
                 Slider(
                     value = options.marginPt.toFloat(),

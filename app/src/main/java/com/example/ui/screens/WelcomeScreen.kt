@@ -45,6 +45,9 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.AppLanguage
 import com.example.ui.components.TasheelBrandHeader
+import com.example.ui.components.glassSurfaceModifier
+import com.example.ui.theme.TasheelRadius
+import com.example.ui.theme.TasheelThemeTokens
 
 @Composable
 fun WelcomeScreen(
@@ -55,10 +58,11 @@ fun WelcomeScreen(
     onExploreAsGuest: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val palette = TasheelThemeTokens.palette
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(palette.background)
             .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 16.dp),
@@ -77,11 +81,17 @@ fun WelcomeScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Surface(
-                shape = RoundedCornerShape(26.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth(),
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(
+                        glassSurfaceModifier(
+                            shape = RoundedCornerShape(TasheelRadius.panel),
+                            strong = true,
+                            elevation = 12.dp,
+                            violetEdge = true,
+                        ),
+                    ),
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.img_welcome_hero),
@@ -90,7 +100,7 @@ fun WelcomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(4f / 3f)
-                        .clip(RoundedCornerShape(26.dp)),
+                        .clip(RoundedCornerShape(TasheelRadius.panel)),
                 )
             }
 
@@ -99,14 +109,14 @@ fun WelcomeScreen(
             Text(
                 text = stringResource(R.string.welcome_title),
                 style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = palette.textPrimary,
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = stringResource(R.string.welcome_description),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = palette.textSecondary,
                 textAlign = TextAlign.Center,
             )
 
@@ -141,10 +151,10 @@ fun WelcomeScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .testTag("welcome_get_started_button"),
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(TasheelRadius.button),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    containerColor = palette.accent,
+                    contentColor = palette.onAccent,
                 ),
                 elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp),
             ) {
@@ -163,13 +173,14 @@ fun WelcomeScreen(
                     .fillMaxWidth()
                     .height(52.dp)
                     .testTag("welcome_guest_button"),
-                shape = RoundedCornerShape(10.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                shape = RoundedCornerShape(TasheelRadius.button),
+                border = BorderStroke(1.dp, palette.borderStrong),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.textPrimary),
             ) {
                 Text(
                     text = stringResource(R.string.welcome_explore_guest),
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = palette.textPrimary,
                 )
             }
 
@@ -184,7 +195,7 @@ fun WelcomeScreen(
                 Text(
                     text = stringResource(R.string.welcome_sign_in_cta),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = palette.violetStrong,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -198,11 +209,12 @@ private fun PillarChip(
     label: String,
     modifier: Modifier = Modifier,
 ) {
+    val palette = TasheelThemeTokens.palette
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shape = RoundedCornerShape(TasheelRadius.card),
+        color = palette.surface,
+        border = BorderStroke(1.dp, palette.border),
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
@@ -211,14 +223,14 @@ private fun PillarChip(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+                tint = palette.violetStrong,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = palette.textPrimary,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
             )

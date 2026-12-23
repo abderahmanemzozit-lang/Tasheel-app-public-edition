@@ -49,6 +49,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -393,14 +394,15 @@ fun NotesListScreen(
                     val selected = activeTab == tab
                     Column(
                         modifier = Modifier
-                            .heightIn(min = 40.dp)
+                            .heightIn(min = 48.dp)
                             .clickable {
                                 activeTab = tab
                                 if (tab != NotesFilterTab.FOLDERS) selectedFolderId = null
                             }
-                            .padding(vertical = 6.dp)
+                            .padding(vertical = 8.dp)
                             .testTag("notes_tab_${tab.name.lowercase()}"),
                         horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
                             text = stringResource(labelRes),
@@ -544,11 +546,11 @@ private fun FolderPill(
     val palette = TasheelThemeTokens.palette
     Row(
         modifier = Modifier
-            .heightIn(min = 40.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(TasheelRadius.pill))
             .background(if (selected) palette.accent else palette.surfaceSecondary)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -563,7 +565,10 @@ private fun FolderPill(
                 Icons.Rounded.Close,
                 contentDescription = stringResource(R.string.cd_delete),
                 tint = palette.onAccent,
-                modifier = Modifier.size(14.dp).clickable(onClick = onDelete),
+                modifier = Modifier
+                    .minimumInteractiveComponentSize()
+                    .size(16.dp)
+                    .clickable(onClick = onDelete),
             )
         }
     }

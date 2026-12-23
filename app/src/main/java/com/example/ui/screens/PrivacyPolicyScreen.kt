@@ -21,7 +21,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.PrivacyRequest
 import com.example.data.model.PrivacyRequestType
+import com.example.ui.theme.TasheelRadius
+import com.example.ui.theme.TasheelThemeTokens
 
 @Composable
 fun PrivacyPolicyScreen(
@@ -53,13 +57,14 @@ fun PrivacyPolicyScreen(
 ) {
     BackHandler(onBack = onBack)
 
+    val palette = TasheelThemeTokens.palette
     var selectedType by remember { mutableStateOf(PrivacyRequestType.ACCESS) }
     var summaryText by remember { mutableStateOf("") }
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(palette.background)
             .safeDrawingPadding()
             .imePadding()
             .padding(horizontal = 20.dp, vertical = 8.dp),
@@ -81,6 +86,7 @@ fun PrivacyPolicyScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.cd_back),
+                        tint = palette.textPrimary,
                     )
                 }
                 Spacer(modifier = Modifier.width(6.dp))
@@ -88,7 +94,7 @@ fun PrivacyPolicyScreen(
                     text = stringResource(R.string.privacy_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = palette.textPrimary,
                 )
             }
 
@@ -102,7 +108,7 @@ fun PrivacyPolicyScreen(
                 Text(
                     text = stringResource(R.string.privacy_subtitle),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.textSecondary,
                 )
                 Spacer(modifier = Modifier.height(18.dp))
 
@@ -128,14 +134,15 @@ fun PrivacyPolicyScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = RoundedCornerShape(TasheelRadius.card),
+                    color = palette.violetSoft,
+                    border = BorderStroke(1.dp, palette.violet.copy(alpha = 0.20f)),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
                         text = stringResource(R.string.privacy_legal_disclaimer),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        color = palette.textPrimary,
                         modifier = Modifier.padding(16.dp),
                     )
                 }
@@ -143,18 +150,24 @@ fun PrivacyPolicyScreen(
                 if (isAuthenticated) {
                     Spacer(modifier = Modifier.height(22.dp))
                     Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        shape = RoundedCornerShape(TasheelRadius.card),
+                        color = palette.surface,
+                        border = BorderStroke(1.dp, palette.border),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(modifier = Modifier.padding(18.dp)) {
                             Text(
                                 text = stringResource(R.string.privacy_request_title),
                                 style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                color = palette.textPrimary,
                             )
                             Spacer(modifier = Modifier.height(10.dp))
+                            val chipColors = FilterChipDefaults.filterChipColors(
+                                containerColor = palette.surfaceSecondary,
+                                labelColor = palette.textSecondary,
+                                selectedContainerColor = palette.violetSoft,
+                                selectedLabelColor = palette.violetStrong,
+                            )
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -163,18 +176,21 @@ fun PrivacyPolicyScreen(
                                     selected = selectedType == PrivacyRequestType.ACCESS,
                                     onClick = { selectedType = PrivacyRequestType.ACCESS },
                                     label = { Text(stringResource(R.string.privacy_request_access)) },
+                                    colors = chipColors,
                                     modifier = Modifier.testTag("privacy_type_access"),
                                 )
                                 FilterChip(
                                     selected = selectedType == PrivacyRequestType.CORRECTION,
                                     onClick = { selectedType = PrivacyRequestType.CORRECTION },
                                     label = { Text(stringResource(R.string.privacy_request_correction)) },
+                                    colors = chipColors,
                                     modifier = Modifier.testTag("privacy_type_correction"),
                                 )
                                 FilterChip(
                                     selected = selectedType == PrivacyRequestType.DELETION,
                                     onClick = { selectedType = PrivacyRequestType.DELETION },
                                     label = { Text(stringResource(R.string.privacy_request_deletion)) },
+                                    colors = chipColors,
                                     modifier = Modifier.testTag("privacy_type_deletion"),
                                 )
                             }
@@ -183,6 +199,7 @@ fun PrivacyPolicyScreen(
                                 value = summaryText,
                                 onValueChange = { if (it.length <= 500) summaryText = it },
                                 label = { Text(stringResource(R.string.privacy_request_summary_hint)) },
+                                shape = RoundedCornerShape(TasheelRadius.control),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .testTag("privacy_request_input"),
@@ -195,7 +212,8 @@ fun PrivacyPolicyScreen(
                                     onSubmitRequest(selectedType, summaryText)
                                     summaryText = ""
                                 },
-                                shape = RoundedCornerShape(14.dp),
+                                shape = RoundedCornerShape(TasheelRadius.button),
+                                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .testTag("privacy_request_submit_button"),
@@ -208,13 +226,13 @@ fun PrivacyPolicyScreen(
                                 Text(
                                     text = stringResource(R.string.privacy_request_history),
                                     style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = palette.textSecondary,
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 submittedRequests.forEach { req ->
                                     Surface(
-                                        shape = RoundedCornerShape(12.dp),
-                                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                        shape = RoundedCornerShape(TasheelRadius.control),
+                                        color = palette.surfaceSecondary,
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .padding(vertical = 4.dp),
@@ -228,19 +246,19 @@ fun PrivacyPolicyScreen(
                                                 Text(
                                                     text = req.requestType.uppercase(),
                                                     style = MaterialTheme.typography.labelMedium,
-                                                    color = MaterialTheme.colorScheme.primary,
+                                                    color = palette.violetStrong,
                                                 )
                                                 Text(
                                                     text = req.summary,
                                                     style = MaterialTheme.typography.bodyMedium,
-                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    color = palette.textPrimary,
                                                 )
                                             }
                                             Spacer(modifier = Modifier.width(8.dp))
                                             Text(
                                                 text = req.status,
                                                 style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                color = palette.textSecondary,
                                             )
                                         }
                                     }
@@ -260,23 +278,24 @@ private fun PolicyCard(
     title: String,
     body: String,
 ) {
+    val palette = TasheelThemeTokens.palette
     Surface(
-        shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shape = RoundedCornerShape(TasheelRadius.card),
+        color = palette.surface,
+        border = BorderStroke(1.dp, palette.border),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = palette.textPrimary,
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = body,
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = palette.textSecondary,
             )
         }
     }

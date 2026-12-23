@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Contrast
@@ -51,6 +52,7 @@ import com.example.data.model.AppLanguage
 import com.example.ui.components.QuietSectionHeader
 import com.example.ui.components.QuietSettingsRow
 import com.example.ui.components.QuietSurfaceBlock
+import com.example.ui.theme.TasheelRadius
 import com.example.ui.theme.TasheelSpacing
 import com.example.ui.theme.TasheelThemeTokens
 
@@ -258,9 +260,11 @@ fun ProfileScreen(
 
     if (confirmClearGuest) {
         AlertDialog(
+            containerColor = palette.surfaceElevated,
+            shape = RoundedCornerShape(TasheelRadius.panel),
             onDismissRequest = { confirmClearGuest = false },
-            title = { Text(stringResource(R.string.guest_clear_dialog_title)) },
-            text = { Text(stringResource(R.string.guest_clear_dialog_body)) },
+            title = { Text(stringResource(R.string.guest_clear_dialog_title), color = palette.textPrimary) },
+            text = { Text(stringResource(R.string.guest_clear_dialog_body), color = palette.textSecondary) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmClearGuest = false
@@ -268,16 +272,18 @@ fun ProfileScreen(
                 }) { Text(stringResource(R.string.guest_clear_confirm), color = palette.error) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClearGuest = false }) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(onClick = { confirmClearGuest = false }) { Text(stringResource(R.string.action_cancel), color = palette.textSecondary) }
             },
         )
     }
 
     if (confirmDelete) {
         AlertDialog(
+            containerColor = palette.surfaceElevated,
+            shape = RoundedCornerShape(TasheelRadius.panel),
             onDismissRequest = { confirmDelete = false },
-            title = { Text(stringResource(R.string.settings_delete_dialog_title)) },
-            text = { Text(stringResource(R.string.settings_delete_dialog_body)) },
+            title = { Text(stringResource(R.string.settings_delete_dialog_title), color = palette.textPrimary) },
+            text = { Text(stringResource(R.string.settings_delete_dialog_body), color = palette.textSecondary) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
@@ -285,7 +291,7 @@ fun ProfileScreen(
                 }) { Text(stringResource(R.string.settings_delete_confirm), color = palette.error) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.action_cancel), color = palette.textSecondary) }
             },
         )
     }

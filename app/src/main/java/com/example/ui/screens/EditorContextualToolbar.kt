@@ -36,6 +36,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -128,17 +129,23 @@ fun EditorContextualToolbar(
                     onClick = { onToggleInline(InlineFormatAction.STRIKETHROUGH) },
                     testTag = "fmt_strike",
                 )
-                Text(
-                    text = "A",
-                    fontWeight = FontWeight.Bold,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = if (showColorsRow) palette.textPrimary else palette.textSecondary,
+                Box(
                     modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .heightIn(min = 48.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(if (showColorsRow) palette.surfaceSecondary else palette.background)
                         .clickable { showColorsRow = !showColorsRow }
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-                )
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "A",
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = if (showColorsRow) palette.textPrimary else palette.textSecondary,
+                    )
+                }
                 FormatIconToggle(
                     icon = Icons.Rounded.FormatClear,
                     contentDesc = "Clear formatting",
@@ -153,14 +160,15 @@ fun EditorContextualToolbar(
                     modifier = Modifier
                         .fillMaxWidth()
                         .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Text("Ink", style = MaterialTheme.typography.labelSmall, color = palette.textMuted)
                     RichColorPalette.entries.forEach { swatch ->
                         Box(
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .size(24.dp)
                                 .clip(CircleShape)
                                 .background(swatch.color(palette.isDark))
@@ -172,6 +180,7 @@ fun EditorContextualToolbar(
                     RichHighlightPalette.entries.forEach { hl ->
                         Box(
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .size(24.dp)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(if (hl == RichHighlightPalette.NONE) palette.surfaceSecondary else hl.color(palette.isDark))
@@ -231,32 +240,43 @@ fun EditorContextualToolbar(
                 )
                 if (focusedBlock.type == NoteBlockType.HEADING) {
                     listOf(1, 2, 3).forEach { lvl ->
-                        Text(
-                            text = "H$lvl",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = if (fmt.headingLevel == lvl) FontWeight.Bold else FontWeight.Normal,
-                            color = if (fmt.headingLevel == lvl) palette.textPrimary else palette.textMuted,
+                        Box(
                             modifier = Modifier
-                                .heightIn(min = 36.dp)
+                                .minimumInteractiveComponentSize()
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(if (fmt.headingLevel == lvl) palette.surfaceSecondary else palette.background)
                                 .clickable { onUpdateParagraphFormat(fmt.copy(headingLevel = lvl)) }
-                                .padding(horizontal = 10.dp, vertical = 8.dp),
-                        )
+                                .padding(horizontal = 10.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = "H$lvl",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = if (fmt.headingLevel == lvl) FontWeight.Bold else FontWeight.Normal,
+                                color = if (fmt.headingLevel == lvl) palette.textPrimary else palette.textMuted,
+                            )
+                        }
                     }
                 }
                 DocFontFamily.entries.forEach { fam ->
-                    Text(
-                        text = fam.label,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (fmt.fontFamily == fam) palette.textPrimary else palette.textMuted,
-                        fontWeight = if (fmt.fontFamily == fam) FontWeight.SemiBold else FontWeight.Normal,
+                    Box(
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(if (fmt.fontFamily == fam) palette.surfaceSecondary else palette.background)
                             .clickable { onUpdateParagraphFormat(fmt.copy(fontFamily = fam)) }
-                            .padding(horizontal = 8.dp, vertical = 8.dp),
-                    )
+                            .padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = fam.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (fmt.fontFamily == fam) palette.textPrimary else palette.textMuted,
+                            fontWeight = if (fmt.fontFamily == fam) FontWeight.SemiBold else FontWeight.Normal,
+                        )
+                    }
                 }
             }
         }

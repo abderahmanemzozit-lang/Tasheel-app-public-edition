@@ -26,20 +26,25 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.model.TaskPriority
+import com.example.ui.theme.TasheelRadius
+import com.example.ui.theme.TasheelThemeTokens
 
 @Composable
 fun AddTaskDialog(
     onDismiss: () -> Unit,
     onConfirm: (String, TaskPriority) -> Unit,
 ) {
+    val palette = TasheelThemeTokens.palette
     var title by remember { mutableStateOf("") }
     var priority by remember { mutableStateOf(TaskPriority.MEDIUM) }
     var error by remember { mutableStateOf<String?>(null) }
     val emptyError = stringResource(R.string.error_empty_title)
 
     AlertDialog(
+        containerColor = palette.surfaceElevated,
+        shape = RoundedCornerShape(TasheelRadius.panel),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.task_add_title)) },
+        title = { Text(stringResource(R.string.task_add_title), color = palette.textPrimary) },
         text = {
             Column {
                 OutlinedTextField(
@@ -52,6 +57,7 @@ fun AddTaskDialog(
                     isError = error != null,
                     supportingText = { if (error != null) Text(error.orEmpty()) },
                     singleLine = true,
+                    shape = RoundedCornerShape(TasheelRadius.control),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("task_title_input"),
@@ -86,7 +92,8 @@ fun AddTaskDialog(
                         onDismiss()
                     }
                 },
-                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                shape = RoundedCornerShape(TasheelRadius.button),
                 modifier = Modifier.testTag("task_save_button"),
             ) {
                 Text(stringResource(R.string.action_save))
@@ -94,7 +101,7 @@ fun AddTaskDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.action_cancel))
+                Text(stringResource(R.string.action_cancel), color = palette.textSecondary)
             }
         },
     )
@@ -105,13 +112,16 @@ fun AddGoalDialog(
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
+    val palette = TasheelThemeTokens.palette
     var title by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     val emptyError = stringResource(R.string.error_empty_title)
 
     AlertDialog(
+        containerColor = palette.surfaceElevated,
+        shape = RoundedCornerShape(TasheelRadius.panel),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.goal_add_title)) },
+        title = { Text(stringResource(R.string.goal_add_title), color = palette.textPrimary) },
         text = {
             OutlinedTextField(
                 value = title,
@@ -123,6 +133,7 @@ fun AddGoalDialog(
                 isError = error != null,
                 supportingText = { if (error != null) Text(error.orEmpty()) },
                 singleLine = true,
+                shape = RoundedCornerShape(TasheelRadius.control),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("goal_title_input"),
@@ -137,7 +148,8 @@ fun AddGoalDialog(
                         onDismiss()
                     }
                 },
-                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                shape = RoundedCornerShape(TasheelRadius.button),
                 modifier = Modifier.testTag("goal_save_button"),
             ) {
                 Text(stringResource(R.string.action_save))
@@ -145,7 +157,7 @@ fun AddGoalDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.action_cancel))
+                Text(stringResource(R.string.action_cancel), color = palette.textSecondary)
             }
         },
     )
@@ -156,14 +168,17 @@ fun AddNoteDialog(
     onDismiss: () -> Unit,
     onConfirm: (String, String) -> Unit,
 ) {
+    val palette = TasheelThemeTokens.palette
     var title by remember { mutableStateOf("") }
     var body by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     val emptyError = stringResource(R.string.error_empty_title)
 
     AlertDialog(
+        containerColor = palette.surfaceElevated,
+        shape = RoundedCornerShape(TasheelRadius.panel),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.note_add_title)) },
+        title = { Text(stringResource(R.string.note_add_title), color = palette.textPrimary) },
         text = {
             Column {
                 OutlinedTextField(
@@ -176,6 +191,7 @@ fun AddNoteDialog(
                     isError = error != null,
                     supportingText = { if (error != null) Text(error.orEmpty()) },
                     singleLine = true,
+                    shape = RoundedCornerShape(TasheelRadius.control),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("note_title_input"),
@@ -187,6 +203,7 @@ fun AddNoteDialog(
                     label = { Text(stringResource(R.string.note_body_hint)) },
                     minLines = 3,
                     maxLines = 6,
+                    shape = RoundedCornerShape(TasheelRadius.control),
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag("note_body_input"),
@@ -202,7 +219,8 @@ fun AddNoteDialog(
                         onDismiss()
                     }
                 },
-                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                shape = RoundedCornerShape(TasheelRadius.button),
                 modifier = Modifier.testTag("note_save_button"),
             ) {
                 Text(stringResource(R.string.action_save))
@@ -210,7 +228,7 @@ fun AddNoteDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.action_cancel))
+                Text(stringResource(R.string.action_cancel), color = palette.textSecondary)
             }
         },
     )
@@ -222,12 +240,15 @@ fun EditNameDialog(
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
+    val palette = TasheelThemeTokens.palette
     var name by remember { mutableStateOf(currentName) }
     var error by remember { mutableStateOf<String?>(null) }
 
     AlertDialog(
+        containerColor = palette.surfaceElevated,
+        shape = RoundedCornerShape(TasheelRadius.panel),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.settings_edit_name)) },
+        title = { Text(stringResource(R.string.settings_edit_name), color = palette.textPrimary) },
         text = {
             OutlinedTextField(
                 value = name,
@@ -238,6 +259,7 @@ fun EditNameDialog(
                 isError = error != null,
                 supportingText = { if (error != null) Text(error.orEmpty()) },
                 singleLine = true,
+                shape = RoundedCornerShape(TasheelRadius.control),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("edit_name_input"),
@@ -253,14 +275,15 @@ fun EditNameDialog(
                         onDismiss()
                     }
                 },
-                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
+                shape = RoundedCornerShape(TasheelRadius.button),
             ) {
                 Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.action_cancel))
+                Text(stringResource(R.string.action_cancel), color = palette.textSecondary)
             }
         },
     )
@@ -272,19 +295,22 @@ fun DeleteAccountDialog(
     onDismiss: () -> Unit,
     onConfirmDelete: () -> Unit,
 ) {
+    val palette = TasheelThemeTokens.palette
     AlertDialog(
+        containerColor = palette.surfaceElevated,
+        shape = RoundedCornerShape(TasheelRadius.panel),
         onDismissRequest = { if (!isDeleting) onDismiss() },
-        title = { Text(stringResource(R.string.settings_delete_dialog_title)) },
-        text = { Text(stringResource(R.string.settings_delete_dialog_body)) },
+        title = { Text(stringResource(R.string.settings_delete_dialog_title), color = palette.textPrimary) },
+        text = { Text(stringResource(R.string.settings_delete_dialog_body), color = palette.textSecondary) },
         confirmButton = {
             Button(
                 onClick = onConfirmDelete,
                 enabled = !isDeleting,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
+                    containerColor = palette.error,
+                    contentColor = palette.onAccent,
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(TasheelRadius.button),
                 modifier = Modifier.testTag("confirm_delete_account_button"),
             ) {
                 Text(stringResource(R.string.settings_delete_confirm))
@@ -292,7 +318,7 @@ fun DeleteAccountDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !isDeleting) {
-                Text(stringResource(R.string.action_cancel))
+                Text(stringResource(R.string.action_cancel), color = palette.textSecondary)
             }
         },
     )
@@ -303,18 +329,21 @@ fun ClearGuestDataDialog(
     onDismiss: () -> Unit,
     onConfirmClear: () -> Unit,
 ) {
+    val palette = TasheelThemeTokens.palette
     AlertDialog(
+        containerColor = palette.surfaceElevated,
+        shape = RoundedCornerShape(TasheelRadius.panel),
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.guest_clear_dialog_title)) },
-        text = { Text(stringResource(R.string.guest_clear_dialog_body)) },
+        title = { Text(stringResource(R.string.guest_clear_dialog_title), color = palette.textPrimary) },
+        text = { Text(stringResource(R.string.guest_clear_dialog_body), color = palette.textSecondary) },
         confirmButton = {
             Button(
                 onClick = onConfirmClear,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError,
+                    containerColor = palette.error,
+                    contentColor = palette.onAccent,
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(TasheelRadius.button),
                 modifier = Modifier.testTag("confirm_clear_guest_button"),
             ) {
                 Text(stringResource(R.string.guest_clear_confirm))
@@ -322,7 +351,7 @@ fun ClearGuestDataDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.action_cancel))
+                Text(stringResource(R.string.action_cancel), color = palette.textSecondary)
             }
         },
     )

@@ -153,7 +153,7 @@ fun QuietSectionHeader(
                 modifier = Modifier
                     .clip(RoundedCornerShape(TasheelRadius.pill))
                     .clickable(onClick = onAction)
-                    .heightIn(min = 40.dp)
+                    .heightIn(min = 48.dp)
                     .padding(horizontal = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

@@ -301,9 +301,14 @@ fun TasheelWorkspaceShell(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .fillMaxHeight(),
+                                .fillMaxHeight()
+                                .background(palette.background),
+                            contentAlignment = Alignment.TopCenter,
                         ) {
                             AnimatedContent(
+                                modifier = Modifier
+                                    .then(if (useSidebar) Modifier.widthIn(max = 880.dp) else Modifier)
+                                    .fillMaxSize(),
                                 targetState = currentDest,
                                 transitionSpec = {
                                     if (reducedMotion) {
@@ -471,6 +476,7 @@ fun TasheelWorkspaceShell(
                                             }
                                         },
                                         onDelete = viewModel::deleteInboxItem,
+                                        onOpenMenu = openMenuAction,
                                     )
 
                                     WorkspaceDest.SEARCH -> GlobalSearchScreen(
@@ -483,6 +489,7 @@ fun TasheelWorkspaceShell(
                                                 "note" -> editingNoteId = r.id
                                             }
                                         },
+                                        onOpenMenu = openMenuAction,
                                     )
 
                                     WorkspaceDest.PROFILE -> ProfileScreen(

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.BasicTextField
@@ -57,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
@@ -113,6 +115,7 @@ fun NoteBlockEditorScreen(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val palette = TasheelThemeTokens.palette
     val history = remember(noteId) { EditorHistoryStack(maxEntries = 60) }
@@ -125,8 +128,12 @@ fun NoteBlockEditorScreen(
     var pinned by remember(noteId) { mutableStateOf(false) }
     var favorite by remember(noteId) { mutableStateOf(false) }
     var archived by remember(noteId) { mutableStateOf(false) }
+    val savedLabel = stringResource(R.string.notes_status_saved)
+    val savingLabel = stringResource(R.string.notes_status_saving)
+    val untitledLabel = stringResource(R.string.notes_untitled)
+    val acceptFirstLabel = stringResource(R.string.notes_accept_change_first)
     var blocks by remember(noteId) { mutableStateOf<List<NoteBlockDraft>>(emptyList()) }
-    var statusText by remember(noteId) { mutableStateOf("Saved") }
+    var statusText by remember(noteId) { mutableStateOf(savedLabel) }
 
     var focusedBlockId by remember(noteId) { mutableStateOf<String?>(null) }
     var activeSelection by remember(noteId) { mutableStateOf(TextRange.Zero) }
@@ -189,15 +196,15 @@ fun NoteBlockEditorScreen(
     // Debounced idempotent autosave
     LaunchedEffect(loaded, title, category, pinned, favorite, archived, docType, docStyle, blocks) {
         if (!loaded) return@LaunchedEffect
-        statusText = "Saving…"
+        statusText = savingLabel
         delay(500L)
-        onSave(noteId, title.ifBlank { "Untitled" }, category, pinned, archived, blocks, favorite, docType, docStyle.toJsonString())
-        statusText = "Saved"
+        onSave(noteId, title.ifBlank { untitledLabel }, category, pinned, archived, blocks, favorite, docType, docStyle.toJsonString())
+        statusText = savedLabel
     }
 
     val flushAndExit = {
         if (loaded) {
-            onSave(noteId, title.ifBlank { "Untitled" }, category, pinned, archived, blocks, favorite, docType, docStyle.toJsonString())
+            onSave(noteId, title.ifBlank { untitledLabel }, category, pinned, archived, blocks, favorite, docType, docStyle.toJsonString())
         }
         onBack()
     }
@@ -209,7 +216,7 @@ fun NoteBlockEditorScreen(
     DisposableEffect(noteId) {
         onDispose {
             if (loaded) {
-                onSave(noteId, title.ifBlank { "Untitled" }, category, pinned, archived, blocks, favorite, docType, docStyle.toJsonString())
+                onSave(noteId, title.ifBlank { untitledLabel }, category, pinned, archived, blocks, favorite, docType, docStyle.toJsonString())
             }
         }
     }
@@ -362,7 +369,11 @@ fun NoteBlockEditorScreen(
             .imePadding()
             .testTag("note_editor_screen"),
         topBar = {
-            Column(modifier = Modifier.background(palette.background)) {
+            Column(
+                modifier = Modifier
+                    .background(palette.background)
+                    .statusBarsPadding(),
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -386,7 +397,7 @@ fun NoteBlockEditorScreen(
                     ) {
                         Icon(
                             Icons.AutoMirrored.Rounded.Undo,
-                            contentDescription = "Undo",
+                            contentDescription = stringResource(R.string.notes_cd_undo),
                             tint = if (undoAvailable) palette.textPrimary else palette.textMuted,
                             modifier = Modifier.size(20.dp),
                         )
@@ -406,7 +417,7 @@ fun NoteBlockEditorScreen(
                     ) {
                         Icon(
                             Icons.AutoMirrored.Rounded.Redo,
-                            contentDescription = "Redo",
+                            contentDescription = stringResource(R.string.notes_cd_redo),
                             tint = if (redoAvailable) palette.textPrimary else palette.textMuted,
                             modifier = Modifier.size(20.dp),
                         )
@@ -525,10 +536,10 @@ fun NoteBlockEditorScreen(
                                 is ApplyProposalResult.Applied -> {
                                     applyChangeWithUndo(res.updatedBlocks)
                                     activeProposal = null
-                                    onShowMessage("Applied ${res.appliedCount} change(s). Tap Undo to revert.")
+                                    onShowMessage(resources.getString(R.string.notes_applied_changes_fmt, res.appliedCount))
                                 }
                                 is ApplyProposalResult.StaleConflict -> onShowMessage(res.message)
-                                ApplyProposalResult.NothingAccepted -> onShowMessage("Accept at least one change first.")
+                                ApplyProposalResult.NothingAccepted -> onShowMessage(acceptFirstLabel)
                             }
                         },
                         onRequirePlus = { feat -> onRequirePlus(feat, null) },

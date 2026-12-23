@@ -148,17 +148,17 @@ fun NoteBlockCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
-                    text = block.type.key.replaceFirstChar(Char::uppercase) + if (readOnlyPlus) " · Read-only" else "",
+                    text = block.type.key.replaceFirstChar(Char::uppercase) + if (readOnlyPlus) stringResource(R.string.notes_read_only_suffix) else "",
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.textMuted,
                     modifier = Modifier.padding(start = 4.dp),
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onMoveUp, enabled = index > 0) {
-                        Icon(Icons.Rounded.ArrowUpward, contentDescription = "Move up", modifier = Modifier.size(16.dp), tint = palette.textSecondary)
+                        Icon(Icons.Rounded.ArrowUpward, contentDescription = stringResource(R.string.notes_cd_move_up), modifier = Modifier.size(16.dp), tint = palette.textSecondary)
                     }
                     IconButton(onClick = onMoveDown, enabled = index < totalCount - 1) {
-                        Icon(Icons.Rounded.ArrowDownward, contentDescription = "Move down", modifier = Modifier.size(16.dp), tint = palette.textSecondary)
+                        Icon(Icons.Rounded.ArrowDownward, contentDescription = stringResource(R.string.notes_cd_move_down), modifier = Modifier.size(16.dp), tint = palette.textSecondary)
                     }
                     Box {
                         IconButton(onClick = { showBlockMenu = true }) {
@@ -751,21 +751,21 @@ private fun TableBlockContent(
                     else onUpdate(block.copy(payloadJson = table.addRow().toJsonString()))
                 }) {
                     Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(15.dp))
-                    Text("Row")
+                    Text(stringResource(R.string.notes_table_row))
                 }
                 OutlinedButton(onClick = {
                     if (table.headers.size >= maxCols) onRequirePlus(PlusFeature.ADVANCED_TABLES)
                     else onUpdate(block.copy(payloadJson = table.addColumn().toJsonString()))
                 }) {
                     Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(15.dp))
-                    Text("Col")
+                    Text(stringResource(R.string.notes_table_col))
                 }
                 if (table.rows.size > 1) {
                     OutlinedButton(onClick = {
                         onUpdate(block.copy(payloadJson = table.removeRow(table.rows.lastIndex).toJsonString()))
                     }) {
                         Icon(Icons.Rounded.Remove, contentDescription = null, modifier = Modifier.size(15.dp))
-                        Text("Row")
+                        Text(stringResource(R.string.notes_table_row))
                     }
                 }
                 if (table.headers.size > 1) {
@@ -773,14 +773,14 @@ private fun TableBlockContent(
                         onUpdate(block.copy(payloadJson = table.removeColumn(table.headers.lastIndex).toJsonString()))
                     }) {
                         Icon(Icons.Rounded.Remove, contentDescription = null, modifier = Modifier.size(15.dp))
-                        Text("Col")
+                        Text(stringResource(R.string.notes_table_col))
                     }
                 }
                 // Advanced table operations (Plus)
                 OutlinedButton(onClick = {
                     if (!hasAdvanced) onRequirePlus(PlusFeature.ADVANCED_TABLES)
                     else onUpdate(block.copy(payloadJson = table.copy(hasHeaderRow = !table.hasHeaderRow).toJsonString()))
-                }) { Text(if (table.hasHeaderRow) "Hide header" else "Show header") }
+                }) { Text(if (table.hasHeaderRow) stringResource(R.string.notes_table_hide_header) else stringResource(R.string.notes_table_show_header)) }
 
                 OutlinedButton(onClick = {
                     if (!hasAdvanced) onRequirePlus(PlusFeature.ADVANCED_TABLES)
@@ -793,7 +793,7 @@ private fun TableBlockContent(
                         val nextAligns = List(table.headers.size) { nextAlign.key }
                         onUpdate(block.copy(payloadJson = table.copy(colAlignments = nextAligns).toJsonString()))
                     }
-                }) { Text("Align") }
+                }) { Text(stringResource(R.string.notes_table_align)) }
 
                 OutlinedButton(onClick = {
                     if (!hasAdvanced) onRequirePlus(PlusFeature.ADVANCED_TABLES)
@@ -802,7 +802,7 @@ private fun TableBlockContent(
                         val nextWidths = List(table.headers.size) { nextW }
                         onUpdate(block.copy(payloadJson = table.copy(colWidthsDp = nextWidths).toJsonString()))
                     }
-                }) { Text("Col width") }
+                }) { Text(stringResource(R.string.notes_table_col_width)) }
 
                 OutlinedButton(onClick = {
                     clipboard.setText(AnnotatedString(table.toTsv()))

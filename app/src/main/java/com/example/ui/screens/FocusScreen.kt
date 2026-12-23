@@ -214,7 +214,7 @@ fun FocusScreen(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .heightIn(min = 42.dp)
+                                .heightIn(min = 48.dp)
                                 .clip(RoundedCornerShape(TasheelRadius.pill))
                                 .background(bg)
                                 .then(
@@ -456,8 +456,13 @@ fun FocusScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                val modeTitle = when (s.mode) {
+                                    "short_break" -> stringResource(R.string.focus_mode_short)
+                                    "long_break" -> stringResource(R.string.focus_mode_long)
+                                    else -> stringResource(R.string.focus_mode_focus)
+                                }
                                 Text(
-                                    text = "${s.mode.replace('_', ' ').replaceFirstChar(Char::uppercase)} · ${s.actualSeconds / 60}m ${s.actualSeconds % 60}s",
+                                    text = "$modeTitle · ${s.actualSeconds / 60}m ${s.actualSeconds % 60}s",
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Medium,
                                     color = studio.textPrimary,
@@ -512,7 +517,14 @@ fun FocusScreen(
                     OutlinedTextField(
                         value = fMin,
                         onValueChange = { fMin = it.filter(Char::isDigit).take(3) },
-                        label = { Text(stringResource(R.string.focus_mode_focus) + " (min)") },
+                        label = {
+                            Text(
+                                stringResource(
+                                    R.string.focus_duration_minutes_label,
+                                    stringResource(R.string.focus_mode_focus),
+                                ),
+                            )
+                        },
                         singleLine = true,
                         shape = RoundedCornerShape(TasheelRadius.control),
                         colors = tfColors,
@@ -520,7 +532,14 @@ fun FocusScreen(
                     OutlinedTextField(
                         value = sMin,
                         onValueChange = { sMin = it.filter(Char::isDigit).take(2) },
-                        label = { Text(stringResource(R.string.focus_mode_short) + " (min)") },
+                        label = {
+                            Text(
+                                stringResource(
+                                    R.string.focus_duration_minutes_label,
+                                    stringResource(R.string.focus_mode_short),
+                                ),
+                            )
+                        },
                         singleLine = true,
                         shape = RoundedCornerShape(TasheelRadius.control),
                         colors = tfColors,
@@ -528,7 +547,14 @@ fun FocusScreen(
                     OutlinedTextField(
                         value = lMin,
                         onValueChange = { lMin = it.filter(Char::isDigit).take(2) },
-                        label = { Text(stringResource(R.string.focus_mode_long) + " (min)") },
+                        label = {
+                            Text(
+                                stringResource(
+                                    R.string.focus_duration_minutes_label,
+                                    stringResource(R.string.focus_mode_long),
+                                ),
+                            )
+                        },
                         singleLine = true,
                         shape = RoundedCornerShape(TasheelRadius.control),
                         colors = tfColors,
@@ -567,7 +593,7 @@ private fun StudioChip(
     val studio = QuietDarkPalette
     Box(
         modifier = Modifier
-            .heightIn(min = 42.dp)
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(TasheelRadius.pill))
             .background(if (selected) studio.violetSoft else studio.surface)
             .border(

@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.WorkOutline
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -47,6 +48,9 @@ import com.example.data.model.DiscoverySource
 import com.example.data.model.TasheelInterest
 import com.example.ui.components.OnboardingProgressHeader
 import com.example.ui.components.SelectionOptionTile
+import com.example.ui.components.VioletAccentBadge
+import com.example.ui.theme.TasheelRadius
+import com.example.ui.theme.TasheelThemeTokens
 
 @Composable
 fun OnboardingDiscoveryScreen(
@@ -69,10 +73,11 @@ fun OnboardingDiscoveryScreen(
         DiscoverySource.PREFER_NOT_TO_SAY to R.string.source_prefer_not_to_say,
     )
 
+    val palette = TasheelThemeTokens.palette
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(palette.background)
             .safeDrawingPadding()
             .padding(horizontal = 24.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -100,13 +105,13 @@ fun OnboardingDiscoveryScreen(
                 Text(
                     text = stringResource(R.string.discovery_title),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = palette.textPrimary,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.discovery_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.textSecondary,
                 )
                 Spacer(modifier = Modifier.height(20.dp))
 
@@ -129,7 +134,8 @@ fun OnboardingDiscoveryScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .testTag("discovery_continue_button"),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(TasheelRadius.button),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
             ) {
                 Text(
                     text = stringResource(R.string.onboarding_continue),
@@ -166,10 +172,11 @@ fun OnboardingInterestsScreen(
         Triple(TasheelInterest.PREFER_NOT_TO_SAY, R.string.interest_prefer_not_to_say, Icons.Outlined.VisibilityOff),
     )
 
+    val palette = TasheelThemeTokens.palette
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(palette.background)
             .safeDrawingPadding()
             .padding(horizontal = 24.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -197,13 +204,13 @@ fun OnboardingInterestsScreen(
                 Text(
                     text = stringResource(R.string.interests_title),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = palette.textPrimary,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.interests_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.textSecondary,
                 )
                 Spacer(modifier = Modifier.height(20.dp))
 
@@ -227,7 +234,8 @@ fun OnboardingInterestsScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .testTag("interests_continue_button"),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(TasheelRadius.button),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
             ) {
                 Text(
                     text = stringResource(R.string.onboarding_continue),
@@ -269,10 +277,11 @@ fun OnboardingPersonalizeScreen(
         }
     }
 
+    val palette = TasheelThemeTokens.palette
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(palette.background)
             .safeDrawingPadding()
             .padding(horizontal = 24.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -298,35 +307,35 @@ fun OnboardingPersonalizeScreen(
                 Text(
                     text = stringResource(R.string.personalize_title),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = palette.textPrimary,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.personalize_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.textSecondary,
                 )
                 Spacer(modifier = Modifier.height(24.dp))
 
                 highlights.forEach { (icon, textRes) ->
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(18.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        shape = RoundedCornerShape(TasheelRadius.card),
+                        color = palette.surface,
+                        border = BorderStroke(1.dp, palette.border),
                     ) {
                         Row(
                             modifier = Modifier.padding(18.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = RoundedCornerShape(TasheelRadius.control),
+                                color = palette.violetSoft,
                             ) {
                                 Icon(
                                     imageVector = icon,
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    tint = palette.violetStrong,
                                     modifier = Modifier
                                         .padding(10.dp)
                                         .size(22.dp),
@@ -336,7 +345,7 @@ fun OnboardingPersonalizeScreen(
                             Text(
                                 text = stringResource(textRes),
                                 style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                color = palette.textPrimary,
                             )
                         }
                     }
@@ -347,7 +356,7 @@ fun OnboardingPersonalizeScreen(
                 Text(
                     text = stringResource(R.string.personalize_empty_hint),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.textSecondary,
                 )
             }
 
@@ -358,7 +367,8 @@ fun OnboardingPersonalizeScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .testTag("personalize_finish_button"),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(TasheelRadius.button),
+                colors = ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.onAccent),
             ) {
                 Text(
                     text = finishButtonLabel,
@@ -373,15 +383,5 @@ fun OnboardingPersonalizeScreen(
 
 @Composable
 private fun OptionalBadge() {
-    Surface(
-        shape = RoundedCornerShape(50),
-        color = MaterialTheme.colorScheme.secondaryContainer,
-    ) {
-        Text(
-            text = stringResource(R.string.onboarding_optional_badge),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-        )
-    }
+    VioletAccentBadge(text = stringResource(R.string.onboarding_optional_badge))
 }

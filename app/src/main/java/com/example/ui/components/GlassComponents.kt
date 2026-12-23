@@ -290,7 +290,7 @@ fun <T> SegmentedPillControl(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .heightIn(min = 40.dp)
+                    .heightIn(min = 48.dp)
                     .then(
                         if (isSelected) {
                             Modifier.shadow(2.dp, RoundedCornerShape(TasheelRadius.pill), ambientColor = palette.glassShadow, spotColor = palette.glassShadow)

@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -172,17 +173,22 @@ fun NoteAiAssistantPanel(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 SelectionAiAction.entries.forEach { act ->
-                    Text(
-                        text = if (isArabic) act.labelAr else act.labelEn,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = palette.textPrimary,
+                    Box(
                         modifier = Modifier
+                            .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(TasheelRadius.compact))
                             .background(palette.surfaceSecondary)
                             .clickable(enabled = !busy) { onRunSelectionAction(act) }
-                            .padding(horizontal = 10.dp, vertical = 7.dp)
+                            .padding(horizontal = 12.dp, vertical = 8.dp)
                             .testTag("ai_sel_${act.key}"),
-                    )
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = if (isArabic) act.labelAr else act.labelEn,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.textPrimary,
+                        )
+                    }
                 }
             }
         }
@@ -215,7 +221,7 @@ fun NoteAiAssistantPanel(
                         .padding(8.dp),
                 ) {
                     Text(
-                        text = if (msg.isUser) "You" else "Assistant",
+                        text = if (msg.isUser) stringResource(R.string.notes_ai_role_you) else stringResource(R.string.notes_ai_role_assistant),
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.textMuted,
                     )
@@ -363,12 +369,18 @@ private fun ProposalChangeRow(
             OutlinedButton(onClick = { onDecision(item.id, ProposalDecision.ACCEPTED) }) {
                 Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(14.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(if (item.decision == ProposalDecision.ACCEPTED) "Accepted" else "Accept", style = MaterialTheme.typography.labelSmall)
+                Text(
+                    if (item.decision == ProposalDecision.ACCEPTED) stringResource(R.string.notes_ai_accepted) else stringResource(R.string.notes_ai_accept),
+                    style = MaterialTheme.typography.labelSmall,
+                )
             }
             OutlinedButton(onClick = { onDecision(item.id, ProposalDecision.REJECTED) }) {
                 Icon(Icons.Rounded.Close, contentDescription = null, modifier = Modifier.size(14.dp))
                 Spacer(modifier = Modifier.width(4.dp))
-                Text(if (item.decision == ProposalDecision.REJECTED) "Rejected" else "Reject", style = MaterialTheme.typography.labelSmall)
+                Text(
+                    if (item.decision == ProposalDecision.REJECTED) stringResource(R.string.notes_ai_rejected) else stringResource(R.string.notes_ai_reject),
+                    style = MaterialTheme.typography.labelSmall,
+                )
             }
         }
     }

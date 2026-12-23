@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -34,7 +35,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ui.components.glassSurfaceModifier
 import com.example.ui.state.ProfileInitState
+import com.example.ui.theme.TasheelRadius
+import com.example.ui.theme.TasheelThemeTokens
 
 @Composable
 fun PostAuthWelcomeScreen(
@@ -43,10 +47,11 @@ fun PostAuthWelcomeScreen(
     onContinueToHome: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val palette = TasheelThemeTokens.palette
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(palette.background)
             .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 24.dp),
@@ -59,10 +64,15 @@ fun PostAuthWelcomeScreen(
                 .widthIn(max = 500.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Surface(
-                shape = RoundedCornerShape(28.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            androidx.compose.foundation.layout.Box(
+                modifier = Modifier.then(
+                    glassSurfaceModifier(
+                        shape = RoundedCornerShape(TasheelRadius.panel),
+                        strong = true,
+                        elevation = 12.dp,
+                        violetEdge = true,
+                    ),
+                ),
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.img_workspace_ready),
@@ -70,7 +80,7 @@ fun PostAuthWelcomeScreen(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(210.dp)
-                        .clip(RoundedCornerShape(28.dp)),
+                        .clip(RoundedCornerShape(TasheelRadius.panel)),
                 )
             }
 
@@ -79,12 +89,12 @@ fun PostAuthWelcomeScreen(
             when (initState) {
                 ProfileInitState.Idle,
                 ProfileInitState.Initializing -> {
-                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                    CircularProgressIndicator(color = palette.violet)
                     Spacer(modifier = Modifier.height(18.dp))
                     Text(
                         text = stringResource(R.string.ready_title),
                         style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.onBackground,
+                        color = palette.textPrimary,
                         textAlign = TextAlign.Center,
                     )
                 }
@@ -93,16 +103,17 @@ fun PostAuthWelcomeScreen(
                     Text(
                         text = stringResource(R.string.error_profile_init),
                         style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.error,
+                        color = palette.error,
                         textAlign = TextAlign.Center,
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     OutlinedButton(
                         onClick = onRetryInit,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(TasheelRadius.button),
+                        border = BorderStroke(1.dp, palette.borderStrong),
                         modifier = Modifier.testTag("profile_init_retry_button"),
                     ) {
-                        Text(text = stringResource(R.string.action_retry))
+                        Text(text = stringResource(R.string.action_retry), color = palette.textPrimary)
                     }
                 }
 
@@ -110,25 +121,26 @@ fun PostAuthWelcomeScreen(
                     Text(
                         text = stringResource(R.string.ready_title),
                         style = MaterialTheme.typography.headlineLarge,
-                        color = MaterialTheme.colorScheme.onBackground,
+                        color = palette.textPrimary,
                         textAlign = TextAlign.Center,
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
                         text = stringResource(R.string.ready_subtitle),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = palette.textSecondary,
                         textAlign = TextAlign.Center,
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                        shape = RoundedCornerShape(TasheelRadius.card),
+                        color = palette.violetSoft,
+                        border = BorderStroke(1.dp, palette.violet.copy(alpha = 0.20f)),
                     ) {
                         Text(
                             text = stringResource(R.string.ready_no_demo_note),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            color = palette.textPrimary,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                         )
@@ -136,7 +148,11 @@ fun PostAuthWelcomeScreen(
                     Spacer(modifier = Modifier.height(28.dp))
                     Button(
                         onClick = onContinueToHome,
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(TasheelRadius.button),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.accent,
+                            contentColor = palette.onAccent,
+                        ),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(54.dp)

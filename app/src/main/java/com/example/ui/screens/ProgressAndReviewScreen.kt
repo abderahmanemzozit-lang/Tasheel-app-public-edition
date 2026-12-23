@@ -102,13 +102,24 @@ fun ProgressAndReviewScreen(
                     )
                 }
                 if (currentStreakDays > 0) {
-                    VioletAccentBadge(text = "${currentStreakDays}d ${stringResource(R.string.stat_streak)}")
+                    VioletAccentBadge(
+                        text = "${stringResource(R.string.streak_days_short, currentStreakDays)} ${stringResource(R.string.stat_streak)}",
+                    )
                 }
             }
         }
 
         // 2x2 Bento KPI Grid
         item {
+            val formattedFocusWeek = if (analytics.focusMinutesThisWeek >= 60) {
+                stringResource(
+                    R.string.hours_minutes_fmt,
+                    analytics.focusMinutesThisWeek / 60,
+                    analytics.focusMinutesThisWeek % 60,
+                )
+            } else {
+                stringResource(R.string.minutes_short_fmt, analytics.focusMinutesThisWeek)
+            }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -121,7 +132,7 @@ fun ProgressAndReviewScreen(
                         modifier = Modifier.weight(1f),
                     )
                     ProgressBentoCard(
-                        value = "${analytics.focusMinutesThisWeek}m",
+                        value = formattedFocusWeek,
                         label = stringResource(R.string.stat_focus_week),
                         highlightViolet = analytics.focusMinutesThisWeek > 0,
                         modifier = Modifier.weight(1f),
@@ -132,14 +143,16 @@ fun ProgressAndReviewScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     ProgressBentoCard(
-                        value = "${currentStreakDays}d",
+                        value = stringResource(R.string.streak_days_short, currentStreakDays),
                         label = stringResource(R.string.stat_streak),
                         highlightViolet = currentStreakDays > 0,
                         modifier = Modifier.weight(1f),
                     )
                     ProgressBentoCard(
-                        value = analytics.overdueCount.toString(),
-                        label = stringResource(R.string.stat_overdue),
+                        value = "${analytics.averageGoalProgress}%",
+                        label = stringResource(R.string.stat_goals_completion),
+                        highlightViolet = analytics.averageGoalProgress > 0,
+                        badge = if (analytics.overdueCount > 0) "${analytics.overdueCount}" else null,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -179,11 +192,32 @@ fun ProgressAndReviewScreen(
                             text = if (weeklyDelta >= 0) "+$weeklyDelta" else "$weeklyDelta",
                         )
                     }
+                    val formattedFocusWeek = if (analytics.focusMinutesThisWeek >= 60) {
+                        stringResource(
+                            R.string.hours_minutes_fmt,
+                            analytics.focusMinutesThisWeek / 60,
+                            analytics.focusMinutesThisWeek % 60,
+                        )
+                    } else {
+                        stringResource(R.string.minutes_short_fmt, analytics.focusMinutesThisWeek)
+                    }
                     Text(
                         text = if (weeklyDelta >= 0) {
-                            "Completed ${analytics.completedTasksThisWeek} tasks (+$weeklyDelta vs last week). Focus time: ${analytics.focusMinutesThisWeek}m. Average goal progress: ${analytics.averageGoalProgress}%."
+                            stringResource(
+                                R.string.progress_weekly_summary_pos,
+                                analytics.completedTasksThisWeek,
+                                weeklyDelta,
+                                formattedFocusWeek,
+                                analytics.averageGoalProgress,
+                            )
                         } else {
-                            "Completed ${analytics.completedTasksThisWeek} tasks ($weeklyDelta vs last week). Focus time: ${analytics.focusMinutesThisWeek}m. Average goal progress: ${analytics.averageGoalProgress}%."
+                            stringResource(
+                                R.string.progress_weekly_summary_neg,
+                                analytics.completedTasksThisWeek,
+                                weeklyDelta,
+                                formattedFocusWeek,
+                                analytics.averageGoalProgress,
+                            )
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = palette.textSecondary,
@@ -281,7 +315,7 @@ fun ProgressAndReviewScreen(
                                     Text(s.title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = palette.textPrimary)
                                     Text(s.reason, style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                                 }
-                                VioletAccentBadge(text = "${s.estimatedMinutes}m")
+                                VioletAccentBadge(text = stringResource(R.string.minutes_short_fmt, s.estimatedMinutes))
                             }
                             if (idx < dailyPlan.lastIndex) {
                                 HorizontalDivider(color = palette.border, thickness = 1.dp)

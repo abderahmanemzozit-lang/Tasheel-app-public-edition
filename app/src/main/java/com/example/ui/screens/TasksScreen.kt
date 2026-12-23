@@ -248,13 +248,20 @@ fun TasksScreen(
                         val expanded = expandedTaskId == task.id
                         val isOverdue = !task.completed && task.dueDateMs != null && task.dueDateMs < startOfToday
                         val goalName = task.goalId?.let { goalTitles[it] }
+                        val recurrenceLabel = when (task.recurrenceRule) {
+                            "daily" -> stringResource(R.string.recurrence_daily)
+                            "weekdays" -> stringResource(R.string.recurrence_weekdays)
+                            "weekly" -> stringResource(R.string.recurrence_weekly)
+                            "monthly" -> stringResource(R.string.recurrence_monthly)
+                            else -> null
+                        }
                         val meta = buildList {
                             add(task.category)
-                            add("${task.estimatedMinutes}m")
+                            add(stringResource(R.string.minutes_short_fmt, task.estimatedMinutes))
                             task.dueDateMs?.let { add(dateFmt.format(Date(it))) }
                             if (subs.isNotEmpty()) add("${subs.count { it.completed }}/${subs.size}")
                             if (!goalName.isNullOrBlank()) add(goalName)
-                            if (task.recurrenceRule != "none") add(task.recurrenceRule)
+                            if (recurrenceLabel != null) add(recurrenceLabel)
                             if (task.reminderAtMs != null) add("•")
                         }.joinToString(" · ")
 
@@ -482,8 +489,12 @@ private fun CreateTaskDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("low", "medium", "high").forEach { p ->
-                        QuietFilterChip(selected = priority == p, label = p.uppercase(), onClick = { priority = p })
+                    listOf(
+                        "low" to R.string.priority_low,
+                        "medium" to R.string.priority_medium,
+                        "high" to R.string.priority_high,
+                    ).forEach { (p, labelRes) ->
+                        QuietFilterChip(selected = priority == p, label = stringResource(labelRes), onClick = { priority = p })
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
@@ -506,14 +517,25 @@ private fun CreateTaskDialog(
                 }
                 Text(stringResource(R.string.due_date_label), style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                 Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("none", "today", "tomorrow", "week").forEach { opt ->
-                        QuietFilterChip(selected = dueOption == opt, label = opt, onClick = { dueOption = opt })
+                    listOf(
+                        "none" to R.string.due_none,
+                        "today" to R.string.due_today,
+                        "tomorrow" to R.string.due_tomorrow,
+                        "week" to R.string.due_week,
+                    ).forEach { (opt, labelRes) ->
+                        QuietFilterChip(selected = dueOption == opt, label = stringResource(labelRes), onClick = { dueOption = opt })
                     }
                 }
                 Text(stringResource(R.string.recurrence_label), style = MaterialTheme.typography.labelMedium, color = palette.textSecondary)
                 Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("none", "daily", "weekdays", "weekly", "monthly").forEach { opt ->
-                        QuietFilterChip(selected = recurrence == opt, label = opt, onClick = { recurrence = opt })
+                    listOf(
+                        "none" to R.string.recurrence_none,
+                        "daily" to R.string.recurrence_daily,
+                        "weekdays" to R.string.recurrence_weekdays,
+                        "weekly" to R.string.recurrence_weekly,
+                        "monthly" to R.string.recurrence_monthly,
+                    ).forEach { (opt, labelRes) ->
+                        QuietFilterChip(selected = recurrence == opt, label = stringResource(labelRes), onClick = { recurrence = opt })
                     }
                 }
                 Row(modifier = Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -524,7 +546,7 @@ private fun CreateTaskDialog(
                     )
                     QuietFilterChip(
                         selected = reminderHoursAhead > 0,
-                        label = if (reminderHoursAhead > 0) "Reminder +${reminderHoursAhead}h" else stringResource(R.string.reminder_off),
+                        label = if (reminderHoursAhead > 0) stringResource(R.string.reminder_ahead_fmt, reminderHoursAhead) else stringResource(R.string.reminder_off),
                         onClick = {
                             if (reminderHoursAhead > 0) {
                                 reminderHoursAhead = 0

@@ -153,7 +153,7 @@ fun AiAssistantScreen(
                                 color = palette.textPrimary,
                             )
                             Text(
-                                text = "${activeProvider.displayName} · ${prefs.activeAiModel}" + if (hasKey) "" else " · No key",
+                                text = "${activeProvider.displayName} · ${prefs.activeAiModel}" + if (hasKey) "" else stringResource(R.string.ai_no_key_suffix),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (hasKey) palette.textSecondary else palette.error,
                             )
@@ -325,7 +325,11 @@ fun AiAssistantScreen(
                                     )
                                     if (hasAction) {
                                         VioletAccentBadge(
-                                            text = "ACTION · ${msg.toolName} · ${(msg.toolStatus ?: "info").uppercase()}",
+                                            text = stringResource(
+                                                R.string.ai_action_badge_fmt,
+                                                msg.toolName.orEmpty(),
+                                                (msg.toolStatus ?: "info").uppercase(),
+                                            ),
                                         )
                                     }
                                 }
@@ -367,7 +371,7 @@ fun AiAssistantScreen(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(action.summary, style = MaterialTheme.typography.bodyMedium, color = palette.textPrimary)
-                    VioletAccentBadge(text = "Tool: ${action.toolName}")
+                    VioletAccentBadge(text = stringResource(R.string.ai_tool_badge_fmt, action.toolName))
                 }
             },
             confirmButton = {

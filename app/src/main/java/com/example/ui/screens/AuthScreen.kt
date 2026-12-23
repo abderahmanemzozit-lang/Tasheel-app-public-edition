@@ -2,7 +2,6 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -39,10 +38,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -53,8 +50,12 @@ import com.example.data.model.AppLanguage
 import com.example.data.remote.GoogleSignInOutcome
 import com.example.data.remote.isNetworkAvailable
 import com.example.data.remote.onGoogleSignInClicked
+import com.example.ui.components.LogoVariant
 import com.example.ui.components.OfflineBanner
 import com.example.ui.components.TasheelBrandHeader
+import com.example.ui.components.TasheelLogoMark
+import com.example.ui.theme.TasheelRadius
+import com.example.ui.theme.TasheelThemeTokens
 import com.google.firebase.auth.FirebaseUser
 
 @Composable
@@ -80,6 +81,7 @@ fun AuthScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     val isOnline = remember(context) { context.isNetworkAvailable() }
 
+    val palette = TasheelThemeTokens.palette
     val cancelledMsg = stringResource(R.string.auth_cancelled_message)
     val offlineMsg = stringResource(R.string.auth_offline_banner)
     val missingConfigMsg = stringResource(R.string.auth_missing_config)
@@ -88,7 +90,7 @@ fun AuthScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(palette.background)
             .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 16.dp),
@@ -112,12 +114,9 @@ fun AuthScreen(
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
-            Image(
-                painter = painterResource(id = R.drawable.ic_tasheel_logo),
-                contentDescription = stringResource(R.string.cd_tasheel_logo),
-                modifier = Modifier
-                    .size(64.dp)
-                    .clip(RoundedCornerShape(18.dp)),
+            TasheelLogoMark(
+                size = 64.dp,
+                variant = if (palette.isDark) LogoVariant.LIGHT_BADGE else LogoVariant.DARK_BADGE,
             )
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -125,14 +124,14 @@ fun AuthScreen(
             Text(
                 text = stringResource(R.string.auth_title),
                 style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = palette.textPrimary,
                 textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = stringResource(R.string.auth_subtitle),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = palette.textSecondary,
                 textAlign = TextAlign.Center,
             )
 
@@ -177,10 +176,10 @@ fun AuthScreen(
                     }
                 },
                 enabled = !isLoading,
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(TasheelRadius.button),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    containerColor = palette.accent,
+                    contentColor = palette.onAccent,
                 ),
                 elevation = ButtonDefaults.buttonElevation(0.dp, 0.dp, 0.dp),
                 modifier = Modifier
@@ -190,7 +189,7 @@ fun AuthScreen(
             ) {
                 if (isLoading) {
                     CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.onPrimary,
+                        color = palette.onAccent,
                         strokeWidth = 2.dp,
                         modifier = Modifier.size(22.dp),
                     )
@@ -219,8 +218,9 @@ fun AuthScreen(
             androidx.compose.material3.OutlinedButton(
                 onClick = onExploreAsGuest,
                 enabled = !isLoading,
-                shape = RoundedCornerShape(10.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                shape = RoundedCornerShape(TasheelRadius.button),
+                border = BorderStroke(1.dp, palette.borderStrong),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.textPrimary),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp)
@@ -229,7 +229,7 @@ fun AuthScreen(
                 Text(
                     text = stringResource(R.string.auth_guest_button),
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = palette.textPrimary,
                 )
             }
 
@@ -237,9 +237,9 @@ fun AuthScreen(
 
             // Transparent environment notice for Email/Password Auth provider
             Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                shape = RoundedCornerShape(TasheelRadius.card),
+                color = palette.surfaceSecondary,
+                border = BorderStroke(1.dp, palette.border),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -249,7 +249,7 @@ fun AuthScreen(
                     Icon(
                         imageVector = Icons.Outlined.Info,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = palette.violetStrong,
                         modifier = Modifier.size(20.dp),
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -257,13 +257,13 @@ fun AuthScreen(
                         Text(
                             text = stringResource(R.string.auth_email_info_title),
                             style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = palette.textPrimary,
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = stringResource(R.string.auth_email_info_body),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = palette.textSecondary,
                         )
                     }
                 }
@@ -273,9 +273,9 @@ fun AuthScreen(
 
             // Privacy & Law 09-08 minimization notice
             Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                shape = RoundedCornerShape(TasheelRadius.card),
+                color = palette.surface,
+                border = BorderStroke(1.dp, palette.border),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -283,21 +283,21 @@ fun AuthScreen(
                         Icon(
                             imageVector = Icons.Outlined.Shield,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = palette.violetStrong,
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = stringResource(R.string.privacy_title),
                             style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = palette.textPrimary,
                         )
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = stringResource(R.string.auth_privacy_notice),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = palette.textSecondary,
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(
@@ -311,7 +311,7 @@ fun AuthScreen(
                             Text(
                                 text = stringResource(R.string.auth_privacy_link),
                                 style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = palette.violetStrong,
                             )
                         }
                     }
@@ -327,7 +327,7 @@ fun AuthScreen(
                 Text(
                     text = stringResource(R.string.auth_replay_onboarding),
                     style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = palette.textSecondary,
                 )
             }
         }

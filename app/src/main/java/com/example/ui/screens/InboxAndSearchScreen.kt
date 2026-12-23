@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -20,6 +22,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircleOutline
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Inbox
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.NoteAdd
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -57,6 +60,7 @@ fun InboxScreen(
     onConvertToTask: (InboxItemEntity) -> Unit,
     onConvertToNote: (InboxItemEntity) -> Unit,
     onDelete: (String) -> Unit,
+    onOpenMenu: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val palette = TasheelThemeTokens.palette
@@ -65,21 +69,37 @@ fun InboxScreen(
         modifier = modifier
             .fillMaxSize()
             .background(palette.background)
+            .statusBarsPadding()
             .testTag("inbox_screen"),
         contentPadding = PaddingValues(
             start = TasheelSpacing.screenPadding,
             end = TasheelSpacing.screenPadding,
-            top = 18.dp,
+            top = 14.dp,
             bottom = TasheelSpacing.floatingPillContentClearance,
         ),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            Text(
-                text = stringResource(R.string.nav_inbox),
-                style = MaterialTheme.typography.headlineMedium,
-                color = palette.textPrimary,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (onOpenMenu != null) {
+                    IconButton(onClick = onOpenMenu, modifier = Modifier.testTag("inbox_menu_button")) {
+                        Icon(
+                            Icons.Rounded.Menu,
+                            contentDescription = stringResource(R.string.cd_open_menu),
+                            tint = palette.textPrimary,
+                        )
+                    }
+                }
+                Text(
+                    text = stringResource(R.string.nav_inbox),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = palette.textPrimary,
+                )
+            }
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -166,6 +186,7 @@ fun GlobalSearchScreen(
     results: List<GlobalSearchResult>,
     onQueryChange: (String) -> Unit,
     onResultClick: (GlobalSearchResult) -> Unit,
+    onOpenMenu: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val palette = TasheelThemeTokens.palette
@@ -174,16 +195,32 @@ fun GlobalSearchScreen(
         modifier = modifier
             .fillMaxSize()
             .background(palette.background)
+            .statusBarsPadding()
             .padding(horizontal = TasheelSpacing.screenPadding)
-            .padding(top = 18.dp)
+            .padding(top = 14.dp)
             .testTag("global_search_screen"),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text(
-            text = stringResource(R.string.global_search_title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = palette.textPrimary,
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            if (onOpenMenu != null) {
+                IconButton(onClick = onOpenMenu, modifier = Modifier.testTag("search_menu_button")) {
+                    Icon(
+                        Icons.Rounded.Menu,
+                        contentDescription = stringResource(R.string.cd_open_menu),
+                        tint = palette.textPrimary,
+                    )
+                }
+            }
+            Text(
+                text = stringResource(R.string.global_search_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = palette.textPrimary,
+            )
+        }
         QuietSearchField(
             value = query,
             onValueChange = {
@@ -198,6 +235,7 @@ fun GlobalSearchScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                         .clickable { onResultClick(r) }
                         .padding(vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp),

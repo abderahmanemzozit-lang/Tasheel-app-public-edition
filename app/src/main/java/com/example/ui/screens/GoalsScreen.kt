@@ -320,7 +320,12 @@ private fun GoalBlock(
                             },
                         )
                         Text(
-                            text = "${milestones.count { it.completed }}/${milestones.size} · ${linkedTasks.size} tasks",
+                            text = stringResource(
+                                R.string.goals_progress_meta_fmt,
+                                milestones.count { it.completed },
+                                milestones.size,
+                                linkedTasks.size,
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = palette.textSecondary,
                         )
