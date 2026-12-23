@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   build-beta-apk:
-    name: Beta APK (Android 8.0+ / API 26+)
+    name: Beta APK (Android 10+ / API 29+)
     runs-on: ubuntu-latest
     timeout-minutes: 40
 
@@ -359,7 +359,7 @@ jobs:
             ## Tasheel Android Beta APK
 
             - **Channel:** Beta (Pre-release, validated APK)
-            - **Android Support:** Android 8.0+ (API 26–37)
+            - **Android Support:** Android 10+ (API 29–37)
             - **Version:** `v${{ steps.apk_meta.outputs.version_name }}` (code `${{ steps.apk_meta.outputs.version_code }}`)
             - **Commit:** `${{ steps.apk_meta.outputs.short_sha }}`
             - **Signing:** `${{ steps.signing.outputs.signing_mode }}`

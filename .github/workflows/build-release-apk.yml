@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   build-release:
-    name: Release APK + AAB (Android 8.0+ / API 26+)
+    name: Release APK + AAB (Android 10+ / API 29+)
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -380,7 +380,7 @@ jobs:
             ## Tasheel Android Release
 
             - **Channel:** Production Release (validated APK + AAB)
-            - **Android Support:** Android 8.0+ (API 26–37)
+            - **Android Support:** Android 10+ (API 29–37)
             - **Version:** `v${{ steps.apk_meta.outputs.version_name }}` (code `${{ steps.apk_meta.outputs.version_code }}`)
             - **Commit:** `${{ steps.apk_meta.outputs.short_sha }}`
             - **Signing:** `${{ steps.signing.outputs.signing_mode }}`

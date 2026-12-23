@@ -14,7 +14,7 @@ android {
 
   defaultConfig {
     applicationId = "com.aistudio.tasheel.qxmtrk"
-    minSdk = 26
+    minSdk = 29
     targetSdk = 37
     versionCode = 1
     versionName = "1.0"

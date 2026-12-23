@@ -43,7 +43,7 @@ concurrency:
 
 jobs:
   build-debug-apk:
-    name: Debug APK (Android 8.0+ / API 26+)
+    name: Debug APK (Android 10+ / API 29+)
     runs-on: ubuntu-latest
     timeout-minutes: 35
 
@@ -450,7 +450,7 @@ jobs:
             ## Tasheel Android Debug APK
 
             - **Channel:** Debug (validated APK)
-            - **Android Support:** Android 8.0+ (API 26–37)
+            - **Android Support:** Android 10+ (API 29–37)
             - **Version:** `v${{ steps.validate_apk.outputs.version_name }}` (code `${{ steps.validate_apk.outputs.version_code }}`)
             - **Commit:** `${{ steps.validate_apk.outputs.short_sha }}`
             - **Workflow Run:** [#${{ github.run_number }}](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
