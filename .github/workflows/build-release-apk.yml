@@ -2,6 +2,9 @@ name: Build & Release Production APK + AAB
 
 on:
   push:
+    branches:
+      - main
+      - master
     tags:
       - "v*"
       - "!v*-beta*"
@@ -19,6 +22,16 @@ on:
         required: false
         default: true
         type: boolean
+      clean_build:
+        description: "Bypass Gradle build cache (--no-build-cache --rerun-tasks)"
+        required: false
+        default: false
+        type: boolean
+      verbose_logs:
+        description: "Enable verbose Gradle --info logging"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -31,7 +44,7 @@ jobs:
   build-release:
     name: Release APK + AAB (Android 8.0+ / API 26+)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
 
     env:
       JAVA_VERSION: "21"
@@ -62,17 +75,6 @@ jobs:
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           mkdir -p "${SDK_ROOT}" "${SDK_ROOT}/licenses"
 
-          echo "=== Android SDK Environment Diagnostics ==="
-          echo "JAVA_HOME=${JAVA_HOME:-<unset>}"
-          java -version
-          echo "ANDROID_HOME=${ANDROID_HOME:-<unset>}"
-          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-<unset>}"
-          echo "Resolved SDK_ROOT=${SDK_ROOT}"
-          ls -ld "${SDK_ROOT}" "${SDK_ROOT}/licenses"
-          echo "Existing cmdline-tools:"
-          ls -la "${SDK_ROOT}/cmdline-tools" 2>/dev/null || echo "  (none)"
-
-          # Locate an existing sdkmanager, preferring cmdline-tools/latest; download only if absent.
           SDKMANAGER=""
           if [ -x "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" ]; then
             SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
@@ -86,7 +88,6 @@ jobs:
           fi
 
           if [ -z "${SDKMANAGER}" ]; then
-            echo "No sdkmanager found; downloading Android command-line tools (${ANDROID_CMDLINE_TOOLS_VERSION})..."
             TMP_ZIP="${RUNNER_TEMP}/commandlinetools.zip"
             TMP_EXTRACT="${RUNNER_TEMP}/cmdline-tools-extract"
             curl -fsSL --retry 3 --retry-delay 5 \
@@ -101,67 +102,39 @@ jobs:
             SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
           fi
 
-          echo "Using sdkmanager: ${SDKMANAGER}"
-          echo "sdkmanager version: $("${SDKMANAGER}" --version)"
-
-          # Export SDK paths for all subsequent steps (Gradle, unit tests, lint).
+          SDK_CMDLINE_BIN="$(dirname "${SDKMANAGER}")"
           {
             echo "ANDROID_HOME=${SDK_ROOT}"
             echo "ANDROID_SDK_ROOT=${SDK_ROOT}"
+            echo "SDK_CMDLINE_BIN=${SDK_CMDLINE_BIN}"
           } >> "${GITHUB_ENV}"
           {
-            echo "$(dirname "${SDKMANAGER}")"
+            echo "${SDK_CMDLINE_BIN}"
             echo "${SDK_ROOT}/platform-tools"
           } >> "${GITHUB_PATH}"
 
-          echo "=== Licenses BEFORE acceptance ==="
-          ls -la "${SDK_ROOT}/licenses"
-
-          # Accept all Android SDK licenses non-interactively.
-          # Disable errexit/pipefail only around the pipe so SIGPIPE on `yes` (141) does not
-          # abort the step or mask sdkmanager's real exit status in PIPESTATUS[1].
-          echo "=== Accepting all Android SDK licenses ==="
           LIC_LOG="${RUNNER_TEMP}/sdk-licenses.log"
           set +e +o pipefail
           yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses > "${LIC_LOG}" 2>&1
           LIC_EXIT=${PIPESTATUS[1]}
           set -e -o pipefail
-
-          tr '\r' '\n' < "${LIC_LOG}" | grep -Ev '^\[=' | tail -n 80 || true
-          echo "sdkmanager --licenses exit code: ${LIC_EXIT}"
           if [ "${LIC_EXIT}" -ne 0 ]; then
-            echo "::error::Non-interactive sdkmanager --licenses failed with exit code ${LIC_EXIT}."
-            echo "=== Full license command output ==="
+            echo "::error::sdkmanager --licenses failed (exit=${LIC_EXIT})."
             tr '\r' '\n' < "${LIC_LOG}" || true
-            ls -la "${SDK_ROOT}/licenses" || true
             exit "${LIC_EXIT}"
           fi
 
-          # Verify non-interactively (< /dev/null) that zero pending licenses remain before Gradle runs.
-          echo "=== Verifying accepted SDK licenses ==="
-          ls -la "${SDK_ROOT}/licenses"
           VERIFY_LOG="${RUNNER_TEMP}/sdk-licenses-verify.log"
           set +e
           "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses < /dev/null > "${VERIFY_LOG}" 2>&1
           VERIFY_RC=$?
           set -e
-          tr '\r' '\n' < "${VERIFY_LOG}" | grep -Ev '^\[=' | tail -n 20 || true
           if [ "${VERIFY_RC}" -ne 0 ] || ! grep -qi "all sdk package licenses accepted" "${VERIFY_LOG}"; then
             echo "::error::Android SDK licenses are not fully accepted (exit=${VERIFY_RC})."
-            echo "=== Full license verification output ==="
             tr '\r' '\n' < "${VERIFY_LOG}" || true
-            for f in "${SDK_ROOT}/licenses/"*; do
-              [ -f "${f}" ] && echo "License file $(basename "${f}"): $(tr -d '\n' < "${f}")"
-            done
             exit 1
           fi
 
-          # Install exact SDK components required by app/build.gradle.kts:
-          #   compileSdk { version = release(37) { minorApiLevel = 0 } } -> platforms;android-37.0
-          #   buildToolsVersion not explicitly set; AGP 9.1.1 default     -> build-tools;37.0.0
-          #   minSdk = 26 (Android 8.0+), targetSdk = 37
-          echo "=== Installing exact Android SDK packages ==="
-          echo "Packages: ${ANDROID_PLATFORM_TOOLS_PKG}, ${ANDROID_COMPILE_SDK_PKG}, ${ANDROID_BUILD_TOOLS_PKG}"
           INSTALL_LOG="${RUNNER_TEMP}/sdk-install.log"
           set +e
           "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --install \
@@ -170,30 +143,37 @@ jobs:
             "${ANDROID_BUILD_TOOLS_PKG}" < /dev/null > "${INSTALL_LOG}" 2>&1
           INSTALL_RC=$?
           set -e
-          tr '\r' '\n' < "${INSTALL_LOG}" | grep -Ev '^\[=' | tail -n 60 || true
           if [ "${INSTALL_RC}" -ne 0 ]; then
             echo "::error::Failed to install required Android SDK packages (exit=${INSTALL_RC})."
-            echo "=== Full SDK install output ==="
             tr '\r' '\n' < "${INSTALL_LOG}" || true
-            echo "=== Available Android 36/37 platforms & build-tools ==="
-            "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --list < /dev/null 2>&1 \
-              | tr '\r' '\n' | grep -E "platforms;android-3[67]|build-tools;3[67]" || true
             exit "${INSTALL_RC}"
           fi
 
-          PLATFORM_DIR="${SDK_ROOT}/${ANDROID_COMPILE_SDK_PKG/;///}"
           BUILD_TOOLS_DIR="${SDK_ROOT}/${ANDROID_BUILD_TOOLS_PKG/;///}"
-          PLATFORM_TOOLS_DIR="${SDK_ROOT}/${ANDROID_PLATFORM_TOOLS_PKG}"
+          test -d "${SDK_ROOT}/${ANDROID_COMPILE_SDK_PKG/;///}"
+          test -d "${BUILD_TOOLS_DIR}"
+          test -d "${SDK_ROOT}/platform-tools"
+          echo "BUILD_TOOLS_DIR=${BUILD_TOOLS_DIR}" >> "${GITHUB_ENV}"
 
-          echo "=== Verifying installed Android SDK components ==="
-          echo "Platforms:"
-          ls -la "${SDK_ROOT}/platforms"
-          echo "Build Tools:"
-          ls -la "${SDK_ROOT}/build-tools"
-          test -d "${PLATFORM_DIR}" || { echo "::error::Missing ${PLATFORM_DIR}"; exit 1; }
-          test -d "${BUILD_TOOLS_DIR}" || { echo "::error::Missing ${BUILD_TOOLS_DIR}"; exit 1; }
-          test -d "${PLATFORM_TOOLS_DIR}" || { echo "::error::Missing ${PLATFORM_TOOLS_DIR}"; exit 1; }
-          echo "Android SDK setup verified successfully."
+      - name: Configure & validate Firebase (google-services.json)
+        shell: bash
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -n "${GOOGLE_SERVICES_JSON_BASE64}" ]; then
+            echo "${GOOGLE_SERVICES_JSON_BASE64}" | tr -d '\r\n\t ' | base64 --decode > app/google-services.json
+          fi
+          test -s "app/google-services.json" || { echo "::error::app/google-services.json is missing or empty."; exit 1; }
+          python3 - <<'PY'
+          import json, re, sys
+          app_id = re.search(r'applicationId\s*=\s*"([^"]+)"', open("app/build.gradle.kts").read()).group(1)
+          data = json.load(open("app/google-services.json"))
+          clients = [c.get("client_info", {}).get("android_client_info", {}).get("package_name") for c in data.get("client", [])]
+          if app_id not in clients:
+              sys.exit(f"google-services.json does not contain a client matching '{app_id}'")
+          print(f"Firebase OK: project_id={data.get('project_info', {}).get('project_id')} app_id={app_id}")
+          PY
 
       - name: Set up Gradle with caching
         uses: gradle/actions/setup-gradle@v4
@@ -208,6 +188,7 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x gradlew
+          test -f gradle/wrapper/gradle-wrapper.jar && unzip -t gradle/wrapper/gradle-wrapper.jar >/dev/null
 
           if [ -f "debug.keystore.base64" ]; then
             tr -d '\r\n\t ' < debug.keystore.base64 | base64 --decode > debug.keystore
@@ -222,7 +203,7 @@ jobs:
             echo "KEY_PASSWORD=${SECRET_KEY_PASSWORD}" >> "${GITHUB_ENV}"
             echo "signing_mode=upload_secret" >> "${GITHUB_OUTPUT}"
           else
-            echo "::warning::RELEASE_KEYSTORE_BASE64/STORE_PASSWORD/KEY_PASSWORD secrets not set; generating a temporary CI keystore (alias: upload) so Release APK + AAB build cleanly. Configure those Secrets for Play Store production signing."
+            echo "::warning::RELEASE_KEYSTORE_BASE64/STORE_PASSWORD/KEY_PASSWORD secrets not set; generating a temporary CI keystore (alias: upload)."
             CI_PW=$(openssl rand -hex 16)
             echo "::add-mask::${CI_PW}"
             keytool -genkeypair -noprompt \
@@ -242,31 +223,106 @@ jobs:
 
       - name: Run unit tests
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_unit_tests == true }}
-        run: ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :app:testDebugUnitTest \
+            --stacktrace \
+            --no-daemon \
+            --console=plain \
+            --no-configuration-cache \
+            --max-workers=2 \
+            "-Dorg.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"
 
       - name: Build Release APK & App Bundle (AAB)
-        run: ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace --no-daemon
+        id: build_release
+        shell: bash
+        env:
+          CLEAN_BUILD: ${{ github.event_name == 'workflow_dispatch' && inputs.clean_build == true }}
+          VERBOSE_LOGS: ${{ github.event_name == 'workflow_dispatch' && inputs.verbose_logs == true }}
+        run: |
+          set -euo pipefail
+          BUILD_LOG="${RUNNER_TEMP}/gradle-assembleRelease.log"
+          GRADLE_ARGS=(
+            ":app:assembleRelease"
+            ":app:bundleRelease"
+            "--stacktrace"
+            "--no-daemon"
+            "--console=plain"
+            "--no-configuration-cache"
+            "--max-workers=2"
+            "-Dorg.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"
+          )
+          if [ "${CLEAN_BUILD}" = "true" ]; then GRADLE_ARGS+=("--no-build-cache" "--rerun-tasks"); fi
+          if [ "${VERBOSE_LOGS}" = "true" ]; then GRADLE_ARGS+=("--info"); fi
 
-      - name: Prepare Release assets & checksums
+          set +e
+          ./gradlew "${GRADLE_ARGS[@]}" 2>&1 | tee "${BUILD_LOG}"
+          GRADLE_EXIT=${PIPESTATUS[0]}
+          set -e
+
+          if [ "${GRADLE_EXIT}" -ne 0 ] && [ "${CLEAN_BUILD}" != "true" ]; then
+            echo "::warning::Initial Release build failed (exit=${GRADLE_EXIT}); retrying once without build cache."
+            RETRY_LOG="${RUNNER_TEMP}/gradle-assembleRelease-retry.log"
+            RETRY_ARGS=("${GRADLE_ARGS[@]}" "--no-build-cache" "--rerun-tasks")
+            set +e
+            ./gradlew "${RETRY_ARGS[@]}" 2>&1 | tee "${RETRY_LOG}"
+            GRADLE_EXIT=${PIPESTATUS[0]}
+            set -e
+            BUILD_LOG="${RETRY_LOG}"
+          fi
+
+          if [ "${GRADLE_EXIT}" -ne 0 ]; then
+            echo "::error::Gradle Release build failed with exit code ${GRADLE_EXIT}."
+            grep -nE "FAILED$|^FAILURE:|^\* What went wrong:|^\* Try:|^e: |Exception|OutOfMemoryError|Duplicate class|Execution failed for task" "${BUILD_LOG}" | tail -n 120 || true
+            tail -n 200 "${BUILD_LOG}" || true
+            exit "${GRADLE_EXIT}"
+          fi
+
+      - name: Upload diagnostic logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-build-failure-logs-${{ github.run_number }}
+          path: |
+            ${{ runner.temp }}/gradle-*.log
+            hs_err_pid*.log
+            app/build/reports/**
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Validate Release APK & AAB and prepare assets
         id: apk_meta
         shell: bash
         run: |
           set -euo pipefail
-          if [ ! -f "${APK_OUTPUT_PATH}" ]; then
-            echo "::error::Expected Release APK not found at ${APK_OUTPUT_PATH}"
-            find app/build/outputs -type f 2>/dev/null || true
-            exit 1
-          fi
-          if [ ! -f "${AAB_OUTPUT_PATH}" ]; then
-            echo "::error::Expected Release AAB not found at ${AAB_OUTPUT_PATH}"
-            find app/build/outputs -type f 2>/dev/null || true
-            exit 1
-          fi
+          rm -rf dist && mkdir -p dist
+          test -s "${APK_OUTPUT_PATH}" || { echo "::error::Missing or empty ${APK_OUTPUT_PATH}"; exit 1; }
+          test -s "${AAB_OUTPUT_PATH}" || { echo "::error::Missing or empty ${AAB_OUTPUT_PATH}"; exit 1; }
 
-          VERSION_NAME=$(grep -E 'versionName\s*=\s*"' app/build.gradle.kts | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/' || echo "1.0")
-          VERSION_CODE=$(grep -E 'versionCode\s*=\s*' app/build.gradle.kts | head -n 1 | sed -E 's/.*=\s*([0-9]+).*/\1/' || echo "1")
+          # Validate APK is not an AAB
+          if unzip -l "${APK_OUTPUT_PATH}" | grep -q "BundleConfig.pb"; then
+            echo "::error::APK output appears to be an AAB, not an APK."; exit 1
+          fi
+          unzip -t "${APK_OUTPUT_PATH}" >/dev/null
+          "${BUILD_TOOLS_DIR}/zipalign" -c 4 "${APK_OUTPUT_PATH}"
+          "${BUILD_TOOLS_DIR}/apksigner" verify --print-certs "${APK_OUTPUT_PATH}" > dist/apk-validation-report.txt
+          "${BUILD_TOOLS_DIR}/aapt2" dump badging "${APK_OUTPUT_PATH}" | grep -E "^package:|^sdkVersion:|^minSdkVersion:|^targetSdkVersion:|^application-label:" >> dist/apk-validation-report.txt
+
+          # Validate AAB structure
+          unzip -t "${AAB_OUTPUT_PATH}" >/dev/null
+          unzip -l "${AAB_OUTPUT_PATH}" | grep -q "BundleConfig.pb" || { echo "::error::AAB is missing BundleConfig.pb"; exit 1; }
+          echo "AAB integrity & BundleConfig.pb: OK" >> dist/apk-validation-report.txt
+
+          VERSION_NAME=$(grep -E 'versionName\s*=\s*"' app/build.gradle.kts | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+          VERSION_CODE=$(grep -E 'versionCode\s*=\s*' app/build.gradle.kts | head -n 1 | sed -E 's/.*=\s*([0-9]+).*/\1/')
+          EXPECTED_APP_ID=$(grep -E 'applicationId\s*=\s*"' app/build.gradle.kts | head -n 1 | sed -E 's/.*"([^"]+)".*/\1/')
+          ACTUAL_APP_ID=$("${SDK_CMDLINE_BIN}/apkanalyzer" manifest application-id "${APK_OUTPUT_PATH}")
+          echo "applicationId=${ACTUAL_APP_ID} (expected ${EXPECTED_APP_ID})" >> dist/apk-validation-report.txt
+          test "${ACTUAL_APP_ID}" = "${EXPECTED_APP_ID}"
+          cat dist/apk-validation-report.txt
+
           SHORT_SHA="${GITHUB_SHA::7}"
-
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             RELEASE_TAG="${GITHUB_REF_NAME}"
             VERSIONED_APK="Tasheel-${RELEASE_TAG}-release.apk"
@@ -277,7 +333,6 @@ jobs:
             VERSIONED_AAB="Tasheel-v${VERSION_NAME}-b${GITHUB_RUN_NUMBER}-${SHORT_SHA}-release.aab"
           fi
 
-          rm -rf dist && mkdir -p dist
           cp "${APK_OUTPUT_PATH}" "dist/${STABLE_APK_NAME}"
           cp "${APK_OUTPUT_PATH}" "dist/${VERSIONED_APK}"
           cp "${AAB_OUTPUT_PATH}" "dist/${STABLE_AAB_NAME}"
@@ -286,16 +341,18 @@ jobs:
 
           APK_SIZE=$(du -h "dist/${STABLE_APK_NAME}" | cut -f1)
           AAB_SIZE=$(du -h "dist/${STABLE_AAB_NAME}" | cut -f1)
-          echo "version_name=${VERSION_NAME}" >> "${GITHUB_OUTPUT}"
-          echo "version_code=${VERSION_CODE}" >> "${GITHUB_OUTPUT}"
-          echo "release_tag=${RELEASE_TAG}" >> "${GITHUB_OUTPUT}"
-          echo "stable_apk=${STABLE_APK_NAME}" >> "${GITHUB_OUTPUT}"
-          echo "stable_aab=${STABLE_AAB_NAME}" >> "${GITHUB_OUTPUT}"
-          echo "versioned_apk=${VERSIONED_APK}" >> "${GITHUB_OUTPUT}"
-          echo "versioned_aab=${VERSIONED_AAB}" >> "${GITHUB_OUTPUT}"
-          echo "apk_size=${APK_SIZE}" >> "${GITHUB_OUTPUT}"
-          echo "aab_size=${AAB_SIZE}" >> "${GITHUB_OUTPUT}"
-          echo "short_sha=${SHORT_SHA}" >> "${GITHUB_OUTPUT}"
+          {
+            echo "version_name=${VERSION_NAME}"
+            echo "version_code=${VERSION_CODE}"
+            echo "release_tag=${RELEASE_TAG}"
+            echo "stable_apk=${STABLE_APK_NAME}"
+            echo "stable_aab=${STABLE_AAB_NAME}"
+            echo "versioned_apk=${VERSIONED_APK}"
+            echo "versioned_aab=${VERSIONED_AAB}"
+            echo "apk_size=${APK_SIZE}"
+            echo "aab_size=${AAB_SIZE}"
+            echo "short_sha=${SHORT_SHA}"
+          } >> "${GITHUB_OUTPUT}"
 
       - name: Upload Release artifacts
         uses: actions/upload-artifact@v4
@@ -307,6 +364,7 @@ jobs:
             dist/${{ steps.apk_meta.outputs.versioned_apk }}
             dist/${{ steps.apk_meta.outputs.versioned_aab }}
             dist/SHA256SUMS.txt
+            dist/apk-validation-report.txt
           retention-days: 90
           if-no-files-found: error
 
@@ -321,7 +379,7 @@ jobs:
           body: |
             ## Tasheel Android Release
 
-            - **Channel:** Production Release
+            - **Channel:** Production Release (validated APK + AAB)
             - **Android Support:** Android 8.0+ (API 26–37)
             - **Version:** `v${{ steps.apk_meta.outputs.version_name }}` (code `${{ steps.apk_meta.outputs.version_code }}`)
             - **Commit:** `${{ steps.apk_meta.outputs.short_sha }}`
@@ -334,13 +392,12 @@ jobs:
             - [Download `Tasheel-release.aab` (Google Play Bundle)](https://github.com/${{ github.repository }}/releases/download/${{ steps.apk_meta.outputs.release_tag }}/Tasheel-release.aab)
             - [All Releases (Debug / Beta / Release)](https://github.com/${{ github.repository }}/releases)
             - [All GitHub Actions Runs](https://github.com/${{ github.repository }}/actions)
-
-            > If signing mode is `ephemeral_ci`, configure `RELEASE_KEYSTORE_BASE64`, `STORE_PASSWORD`, and `KEY_PASSWORD` in GitHub Secrets for permanent Play Store signing and in-place upgrades.
           files: |
             dist/${{ steps.apk_meta.outputs.stable_apk }}
             dist/${{ steps.apk_meta.outputs.stable_aab }}
             dist/${{ steps.apk_meta.outputs.versioned_apk }}
             dist/${{ steps.apk_meta.outputs.versioned_aab }}
             dist/SHA256SUMS.txt
+            dist/apk-validation-report.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

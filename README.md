@@ -13,9 +13,9 @@ Native Kotlin + Jetpack Compose productivity workspace with a **Monochrome + Vio
 | Action | Workflow Link | Trigger | Output |
 | :--- | :--- | :--- | :--- |
 | **All Actions** | [Open Actions Dashboard](https://github.com/abderahmanemzozit-lang/Tasheel-app-public-edition/actions) | — | All workflow runs & artifacts |
-| **Debug APK** | [Build & Release Debug APK](https://github.com/abderahmanemzozit-lang/Tasheel-app-public-edition/actions/workflows/build-debug-apk.yml) | Push to `main`/`master`/`dev`/`develop`, PRs, manual | `Tasheel-debug.apk` |
-| **Beta APK** | [Build & Release Beta APK](https://github.com/abderahmanemzozit-lang/Tasheel-app-public-edition/actions/workflows/build-beta-apk.yml) | Push to `beta`, tags `v*-beta*` / `v*-rc*` / `v*-alpha*`, manual | `Tasheel-beta.apk` (runs unit tests) |
-| **Release APK + AAB** | [Build & Release Production APK + AAB](https://github.com/abderahmanemzozit-lang/Tasheel-app-public-edition/actions/workflows/build-release-apk.yml) | Stable tags `v*`, manual | `Tasheel-release.apk` + `Tasheel-release.aab` (runs unit tests) |
+| **Debug APK** | [Build & Release Debug APK](https://github.com/abderahmanemzozit-lang/Tasheel-app-public-edition/actions/workflows/build-debug-apk.yml) | Push to `main`/`master`/`dev`/`develop`, PRs, manual | `Tasheel-debug.apk` (tests + APK validation + auto retry) |
+| **Beta APK** | [Build & Release Beta APK](https://github.com/abderahmanemzozit-lang/Tasheel-app-public-edition/actions/workflows/build-beta-apk.yml) | Push to `main`/`master`/`beta`, tags `v*-beta*` / `v*-rc*` / `v*-alpha*`, manual | `Tasheel-beta.apk` (tests + APK validation + auto retry) |
+| **Release APK + AAB** | [Build & Release Production APK + AAB](https://github.com/abderahmanemzozit-lang/Tasheel-app-public-edition/actions/workflows/build-release-apk.yml) | Push to `main`/`master`, stable tags `v*`, manual | `Tasheel-release.apk` + `Tasheel-release.aab` (tests + validation + auto retry) |
 
 ---
 
